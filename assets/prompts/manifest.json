@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "source": "User-supplied writing prompts (development self-review and functional-test authoring), provided on 2026-12-03; bodies follow the user's text with a shared output rule added on the user's instruction on the same day; the manifest hash is the source of truth",
+  "verifiedOn": "2026-12-03",
+  "skills": [
+    {
+      "name": "dev-mess",
+      "description": "任何写代码的任务（新功能、改实现、修缺陷、写测试脚本、改配置）在输出最终代码前必须使用：内部执行 Draft→MESS Critique→Final 三步自审，请将草稿与挑刺过程放在思考阶段（或简短列出 3 条自检发现），直接输出最终修正后的完整代码。凡是写代码、改代码、修 bug、补测试脚本、改配置的任务都用本提示词——即使用户没有提到 MESS。",
+      "file": "dev-mess/SKILL.md",
+      "sha256": "8229f3d36382f09b2919a6097c84ead8d4dd9d3951644692d319e4870ddbe66f"
+    },
+    {
+      "name": "func-test-mess",
+      "description": "写或补充功能测试用例时必须使用：先盘点存量覆盖与需求缺口，按 M-E-S-S 四维（Missing 缺失与格式、Edge 边界与容错、State 状态与越权、Side-effects 副作用与联动）找盲区补高价值用例，经「自我挑刺」四问修正后交付，与现有用例零冲突、跑完零脏数据残留；请将草稿与挑刺过程放在思考阶段（或简短列出 3 条自检发现），直接输出最终修正后的完整代码。凡是写功能测试、补测试用例、覆盖缺口分析、新增模块用例、给某功能或单号补回归用例，都用本提示词——即使用户没有提到 MESS。",
+      "file": "func-test-mess/SKILL.md",
+      "sha256": "762748d951ca3c240d3e59667a449d3ed16ce120c41f4655f301246d02455d74"
+    }
+  ]
+}

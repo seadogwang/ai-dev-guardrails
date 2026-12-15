@@ -1,0 +1,19 @@
+{
+  "name": "ai-dev-guardrails",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Repository-level AI development guardrails: standards, workflow, checks and evidence for teams.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seadogwang/ai-dev-guardrails.git"
+  },
+  "homepage": "https://github.com/seadogwang/ai-dev-guardrails#readme",
+  "bugs": {
+    "url": "https://github.com/seadogwang/ai-dev-guardrails/issues"
+  },
+  "scripts": {
+    "test": "node --test init.test.mjs runtime.test.mjs project.test.mjs"
+  }
+}

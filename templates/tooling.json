@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "note": "Generated from the template. `required` is set by the generator from the project stack; a missing required tool is pending, not an error, because it is an environment gap rather than a repository defect.",
+  "tools": [
+    {
+      "id": "node",
+      "layer": "build",
+      "probe": ["node", "--version"],
+      "install": "https://nodejs.org/",
+      "neededFor": "running the .ai tools themselves",
+      "always": true
+    },
+    {
+      "id": "maven",
+      "layer": "build",
+      "probe": ["mvn", "-v"],
+      "install": "https://maven.apache.org/install.html",
+      "neededFor": "building and running the Java suites",
+      "when": "java"
+    },
+    {
+      "id": "pict",
+      "layer": "combination",
+      "probe": ["pict"],
+      "okExit": [0, 3],
+      "install": "pip install pypict   or   https://github.com/microsoft/pict/releases",
+      "neededFor": "pairwise reduction; without it a reduced matrix cannot be called pairwise",
+      "note": "PICT has no version flag: it prints usage and exits 3 when given no model file."
+    },
+    {
+      "id": "playwright",
+      "layer": "ui",
+      "probe": ["playwright", "--version"],
+      "install": "npm install -D @playwright/test && npx playwright install --with-deps chromium",
+      "neededFor": "browser evidence; an HTTP call against the same endpoint is not a UI test",
+      "when": "frontend"
+    },
+    {
+      "id": "pandoc",
+      "layer": "requirement",
+      "probe": ["pandoc", "--version"],
+      "install": "https://pandoc.org/installing.html",
+      "neededFor": "reading requirement documents delivered as docx or pdf"
+    },
+    {
+      "id": "python",
+      "layer": "requirement",
+      "probe": ["python", "--version"],
+      "install": "https://www.python.org/downloads/",
+      "neededFor": "reading .docx requirements through python-docx"
+    }
+  ]
+}

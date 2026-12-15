@@ -1,0 +1,14 @@
+{
+  "schemaVersion":2,
+  "mode":"new",
+  "name":"Service Application",
+  "language":"简体中文",
+  "projectType":"spring-cloud",
+  "repositoryMode":"monorepo",
+  "basePackage":"com.example.application",
+  "features":["sample"],
+  "services":[],
+  "workflow":"kiro",
+  "git":{"required":true,"initialize":false},
+  "taskManagement":{"provider":"git"}
+}

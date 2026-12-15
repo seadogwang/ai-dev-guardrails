@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "mode": "new",
+  "name": "Example Application",
+  "language": "简体中文",
+  "projectType": "spring-boot",
+  "basePackage": "com.example.application",
+  "features": ["sample"],
+  "workflow": "kiro",
+  "git": {"required":true,"initialize":false},
+  "taskManagement": {"provider":"git","decision":"Default Git fallback; select Jira explicitly if required"}
+}

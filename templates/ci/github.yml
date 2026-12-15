@@ -1,0 +1,68 @@
+# Server-side merge gate for GitHub Actions. Copy with `node .ai/tools/ai.mjs ci --platform github --write`.
+# The local hooks, run on the server at one revision: it proves what these tools implement, nothing more.
+# It needs only git and Node; no JDK, Docker or project secrets.
+# Add separate required jobs for the project's build and test suites.
+#
+# Enforcing it is a separate, deliberate step on the GitHub side:
+#   Settings > Branches > Add rule (or ruleset) > Require status checks > ai-gate
+# Without that setting this job reports, but does not block, a merge.
+
+name: ai-gate
+on:
+  schedule:
+    - cron: '17 18 * * *' # Daily at 02:17 Asia/Singapore.
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  ai-gate:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    # A pull request diff has its merge base in the checkout; fetch-depth: 0 keeps every
+    # outgoing commit and the base revision resolvable.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Merge-request gate
+        if: github.event_name == 'pull_request'
+        run: node .ai/tools/ai.mjs gate ci --base "origin/${{ github.base_ref }}" --head "${{ github.sha }}"
+      - name: Push gate
+        if: github.event_name == 'push'
+        run: node .ai/tools/ai.mjs gate ci --base "${{ github.event.before }}" --head "${{ github.sha }}"
+
+  ai-repository-review:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Checkout declared workspace repositories (if remotes are configured)
+        shell: bash
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const { execFileSync } = require("node:child_process");
+            const reg = JSON.parse(fs.readFileSync(".ai/registry.json", "utf8"));
+            for (const r of reg.workspaceRepos || []) {
+              if (!r.remote || fs.existsSync(r.path)) continue;
+              const args = ["clone", ...(r.branch ? ["-b", r.branch] : []), r.remote, r.path];
+              execFileSync("git", args, { stdio: "inherit" });
+            }
+          '
+      - name: Review repositories
+        shell: bash
+        run: node .ai/tools/ai.mjs review --nightly | tee "$RUNNER_TEMP/ai-repository-review.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-repository-review
+          path: ${{ runner.temp }}/ai-repository-review.json
+          retention-days: 14

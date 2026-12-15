@@ -1,0 +1,15 @@
+{
+  "schemaVersion":2,
+  "mode":"existing",
+  "name":"Existing Application",
+  "language":"简体中文",
+  "repositoryMode":"single",
+  "modules":[{"path":".","role":"Existing project; replace with directories and ownership established by AI analysis"}],
+  "stack":[],
+  "commands":[],
+  "sources":[],
+  "profiles":["backend"],
+  "workflow":"kiro",
+  "git":{"required":true,"initialize":false},
+  "taskManagement":{"provider":"git","decision":"Confirm actual task tooling during analysis"}
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 2,
+  "mode": "existing",
+  "name": "Example Platform",
+  "language": "简体中文",
+  "repositoryMode": "multi-repo",
+  "clients": ["agents", "claude"],
+  "profiles": ["backend", "frontend"],
+  "stack": [
+    "Java 21; Spring Boot 3.4.1; Maven 3.9.6",
+    "PostgreSQL 16; MyBatis",
+    "React 19; Ant Design 5"
+  ],
+  "workspace": {
+    "repos": [
+      { "path": "platform-api", "role": "service plane gateway; owns the external HTTP contract", "branch": "master" },
+      { "path": "platform-engine", "role": "domain engine; owns ledger and rules", "branch": "master" },
+      { "path": "platform-backend", "role": "management plane and admin API", "branch": "master" },
+      { "path": "platform-admin", "role": "management UI", "branch": "master" },
+      { "path": "docs", "role": "documentation only; never source" }
+    ]
+  },
+  "git": { "required": true, "initialize": false },
+  "taskManagement": { "provider": "git", "decision": "Git tracks tasks in phase 1" }
+}

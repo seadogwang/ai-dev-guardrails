@@ -1,0 +1,13 @@
+# SQL — SQL functions, triggers and procedures
+
+Trigger: adding or changing a migration, Mapper XML, annotated query or any other statement that runs against the database.
+
+- **Prohibited database objects**: new or redefined triggers, stored procedures and custom functions are prohibited by default. Implement audit field updates and business state transitions in the application or persistence layer. Keep declarative integrity protection, including applicable `CHECK`, uniqueness, foreign key and not-null constraints.
+- **No hidden code conversions**: do not apply `lower`, `upper` or `btrim` to a code column in a WHERE or JOIN condition. Normalise the parameter at the entry point and constrain the column with a `CHECK` so the comparison is exact. Correct legacy values before removing case conversion or replacing expression indexes. The normalisation point is defined by [code values](code-normalization.md).
+- **Bounded aggregates and indexed functions**: use built-in aggregates and `COALESCE` where the result needs them; a built-in function on an indexed column needs an expression index and a stated reason; `COUNT`, `SUM`, `AVG`, `MIN` and `MAX` do not appear on a request path without a filter that bounds the rows. Use one time source per table and flow; do not mix `now()` and `clock_timestamp()` without explaining why.  
+- **Dynamic SQL & parameter binding**: dynamic `<if>`/`<where>` fragments must not leave a statement that scans the whole table when every condition is empty. Pass caller-determined filter values as bound parameters (`#{}`) from the enumeration at the definition point; never concatenate them with `${}`. A literal for a fixed condition — a queue scan, a partial-index status predicate — is allowed only when it agrees with the enum's value domain and has a test. Do not merge aliases or translate display text in a SQL CASE. When adding or changing a status value, check the enumeration, CHECK constraints and SQL literals together.  
+- **Immutable migrations**: published migrations are append-only: add a version and an explicit cutover instead of editing one that has run.
+
+Evidence: review new or modified migration statements for prohibited object definitions; record the plan for any built-in function on an indexed column; test the query with all optional filters absent and check fixed literals against the declared domain. When changing a status, check the enum, constraints and SQL literals together.
+
+Exceptions: offline statistics, reconciliation and reporting run on a registered path with a stated owner and reason for ignoring the row bound. Document existing triggers, procedures and functions in `.ai/decisions.md` with a removal plan. Preserve applied migrations and use a new migration for the cutover.
