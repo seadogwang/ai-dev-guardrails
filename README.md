@@ -20,6 +20,29 @@
 
 新项目仅Java：单体展示默认后可修改；用户明确不修改时使用默认，不把沉默视为批准。Spring Cloud必须先取得服务职责、依赖、数据归属和仓库设计，不能复制参考服务或自动猜测服务清单。
 
+## 获取与一键初始化
+
+仓库直接在 GitHub 下载即可：使用 `Code → Download ZIP`，或：
+
+```powershell
+git clone https://github.com/seadogwang/ai-dev-guardrails.git
+cd ai-dev-guardrails
+```
+
+需要 Node.js 22 和 Git。下载后可以在仓库目录运行本地初始化入口：
+
+```powershell
+node bin/ai-dev-guardrails.mjs --help
+
+# 预览：目标目录需要已存在，不写文件
+node bin/ai-dev-guardrails.mjs init --config project.example.json --target D:/work/example
+
+# 写入规范/目录并运行只读自检
+node bin/ai-dev-guardrails.mjs init --config project.example.json --target D:/work/example --write
+```
+
+`--config` 可以是本地路径，也可以使用仓库内的示例名：`project.example.json`、`existing.example.json`、`cloud.example.json`、`workspace.example.json`。`--write` 前先查看预览。本项目以 GitHub 源码和 Release 分发，不发布到 npm。
+
 ## 两类配置
 
 | 入口 | 示例 | 行为 |
@@ -121,7 +144,7 @@ check为只读结构自检，--ready再检查未决覆盖/适配、Git/Jira与�
 随附的 `ai-gate` CI 作业执行静态检查。在合并策略中另设项目构建和业务测试作业，并将这些作业设为必需检查。文档、格式等改动可以附适用的静态验证发起评审。
 
 ```powershell
-node --test init.test.mjs runtime.test.mjs project.test.mjs
+npm test
 ```
 
 临时项目覆盖已有/新单体/用户设计微服务、版本/目录修改、语言限制、Git与Jira决策、Kiro来源/独占流程、默认只读自检、路径/冲突/暂存及提交历史/测试报告真实性。Git测试只改隔离临时仓库，不改当前目标仓库设置。外部分发的权利范围需依据原资料授权，不自行发明许可证。

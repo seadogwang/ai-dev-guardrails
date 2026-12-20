@@ -31,21 +31,22 @@ The toolkit makes these conditions visible through project-specific rules, revie
 
 ## Quick start
 
-Requirements: Git and Node.js 22 (the current validated runtime). There are no npm dependencies to install.
+Requirements: Node.js 22 and Git. Download the repository from GitHub (Code → Download ZIP) or clone it:
 
 ```powershell
 git clone https://github.com/seadogwang/ai-dev-guardrails.git
 cd ai-dev-guardrails
-
-# Run the toolkit tests
-node --test init.test.mjs runtime.test.mjs project.test.mjs
-
-# Previews do not write files. The target directory must already exist.
-node init.mjs --config project.example.json --target D:/work/example
-
-# Generate the standards and directories
-node init.mjs --config project.example.json --target D:/work/example --write
 ```
+
+Then use the local initialization entry point:
+
+```powershell
+node bin/ai-dev-guardrails.mjs --help
+node bin/ai-dev-guardrails.mjs init --config project.example.json --target D:/work/example
+node bin/ai-dev-guardrails.mjs init --config project.example.json --target D:/work/example --write
+```
+
+`--config` accepts a local path or a repository example name: `project.example.json`, `existing.example.json`, `cloud.example.json`, `workspace.example.json`. The target directory must already exist. Previews do not write files; `--write` generates the standards and directories. This project is distributed through GitHub source and release downloads, not npm.
 
 For an existing repository, use `existing.example.json`; for a Spring Cloud workspace, use `cloud.example.json`. The target of `existing.example.json` is the existing project itself. Review the preview before using `--write` on a repository that has its own files; the generator preserves unmanaged files and reports skipped files.
 
@@ -64,7 +65,7 @@ Read the generated `.ai/README.md` before enabling hooks or CI. Initialization d
 - The development workflow is the Kiro-style workflow; there is no parallel workflow.
 - Codex and Claude client adapters are supported; other `AGENTS.md`-compatible tools are not verified.
 - Git is the supported task-tracking source; live Jira integration is not part of the v1 support matrix.
-- Distribution is source-first; an npm/npx CLI is deferred.
+- Distribution: GitHub source and release downloads; npm publication is not part of this project.
 - MCP is not part of v1. A later adapter may expose read-only lookup, but files and the CLI remain the source of truth.
 - Language-specific analysis guarantees for existing non-Java projects are not provided.
 

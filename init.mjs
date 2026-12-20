@@ -371,9 +371,30 @@ Start from [intake](intake.md): it lists the twelve domains, what to ask, and wh
   if(write)result.validation=checkAssets(target);
   return result;
 }
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+export const INIT_USAGE = `Usage: ai-dev-guardrails init --config <path> --target <existing-directory> [--write | --check] [--upgrade]
+
+Options:
+  --config <path>   Local config path or bundled example name
+  --target <dir>    Existing target directory
+  --write           Write generated files, then run the read-only self-check
+  --check           Compare the generated baseline only
+  --upgrade         Upgrade a previously generated project
+
+Bundled examples: existing.example.json, project.example.json, cloud.example.json, workspace.example.json`;
+
+const BUNDLED_EXAMPLES = new Set(['existing.example.json', 'project.example.json', 'cloud.example.json', 'workspace.example.json']);
+
+export function runInitCli(argv = process.argv.slice(2)) {
   try {
-    const args = process.argv.slice(2), opts = {};
+    if (argv.length === 1 && (argv[0] === '--help' || argv[0] === '-h')) {
+      console.log(INIT_USAGE);
+      return 0;
+    }
+    if (argv.length === 1 && (argv[0] === '--version' || argv[0] === '-v')) {
+      console.log(version);
+      return 0;
+    }
+    const args = [...argv], opts = {};
     while (args.length) {
       const arg = args.shift();
       if (arg === '--write' || arg === '--check' || arg === '--upgrade') opts[arg.slice(2)] = true;
@@ -381,7 +402,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         const value = args.shift(); if (!value || value.startsWith('--')) fail(`Missing argument: ${arg}`); opts[arg.slice(2)] = value;
       } else fail(`Unknown argument: ${arg}`);
     }
-    if (!opts.config || !opts.target) fail('Usage: node init.mjs --config project.json --target existing-directory [--write | --check] [--upgrade]');
+    if (!opts.config || !opts.target) fail(INIT_USAGE);
+    if (!fs.existsSync(opts.config) && BUNDLED_EXAMPLES.has(opts.config)) {
+      const bundled = path.join(base, opts.config);
+      if (fs.existsSync(bundled)) opts.config = bundled;
+    }
     opts.config = parseJson(fs.readFileSync(opts.config,'utf8'));
     const plan = initialize(opts);
     for (const p of plan) {
@@ -393,6 +418,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       console.log(`Upgrade ${plan.upgrade.from ?? '(unrecorded)'} -> ${plan.upgrade.to}: ${plan.upgrade.replaced.length} replaced, ${plan.upgrade.kept.length} kept, ${plan.upgrade.backedUp.length} local edit(s) preserved under .ai/upgrade/conflicts/`);
       for (const c of plan.upgrade.conflicts) console.log(`  kept: ${c.name} — ${c.reason}`);
     }
+    let exitCode = 0;
     if(opts.write){
       console.log(JSON.stringify({selfCheck:plan.validation},null,2));
       const report=probeTools(opts.target);
@@ -401,8 +427,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         for(const line of toolingLines(report))console.log(line);
         if(report.missingRequired.length)console.log('\nInstall the missing required tools before running any suite; a layer whose tool is absent is pending, never passed.');
       }
-      if(!plan.validation.ok)process.exitCode=1;
+      if(!plan.validation.ok)exitCode=1;
     }
     console.log(opts.write ? 'Files generated; inspect self-check and pending adoption before readiness. No Hooks/CI/commit/push enabled.' : opts.check ? 'Baseline consistency check passed (not a business compliance check).' : 'Preview only; nothing written, including Git and project directories.');
-  } catch (e) { console.error(e.message); process.exitCode = 1; }
+    return exitCode;
+  } catch (e) { console.error(e.message); return 1; }
 }
+
+const invokedDirectly = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (invokedDirectly) process.exitCode = runInitCli(process.argv.slice(2));

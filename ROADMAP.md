@@ -86,7 +86,7 @@ Milestones are ordered by value, not by calendar dates. Each one should ship onl
 
 Goal: make the toolkit easy to install and understand without reading its internals.
 
-- Publish an npm package and a one-command initialization path.
+- Provide a GitHub-downloadable distribution (source/release) and a one-command initialization path.
 - Expand the English quick start and documentation; keep a maintained Chinese version.
 - Add a small runnable sample project and a short "what this prevents" guide for new readers.
 - Provide official adapters or verified recipes for more clients (for example Cursor and Copilot) without changing the core rules.

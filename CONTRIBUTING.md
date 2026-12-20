@@ -26,7 +26,7 @@ Requirements: Git and Node.js 22. There are no npm dependencies to install.
 git clone https://github.com/seadogwang/ai-dev-guardrails.git
 cd ai-dev-guardrails
 
-node --test init.test.mjs runtime.test.mjs project.test.mjs
+npm test
 ```
 
 The tests use disposable temporary directories and synthetic fixtures. Do not point a test or a contribution at a real repository with uncommitted work.

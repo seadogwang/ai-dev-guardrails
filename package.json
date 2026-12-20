@@ -5,6 +5,15 @@
   "type": "module",
   "license": "MIT",
   "description": "Repository-level AI development guardrails: standards, workflow, checks and evidence for teams.",
+  "keywords": [
+    "ai",
+    "ai-agents",
+    "code-quality",
+    "guardrails",
+    "kiro",
+    "java",
+    "spring-boot"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/seadogwang/ai-dev-guardrails.git"
@@ -13,7 +22,25 @@
   "bugs": {
     "url": "https://github.com/seadogwang/ai-dev-guardrails/issues"
   },
+  "bin": {
+    "ai-dev-guardrails": "./bin/ai-dev-guardrails.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "bin",
+    "assets",
+    "references",
+    "runtime",
+    "templates",
+    "catalog.mjs",
+    "init.mjs",
+    "project.mjs",
+    "*.md",
+    "*.example.json"
+  ],
   "scripts": {
-    "test": "node --test init.test.mjs runtime.test.mjs project.test.mjs"
+    "test": "node --test init.test.mjs runtime.test.mjs project.test.mjs cli.test.mjs"
   }
 }

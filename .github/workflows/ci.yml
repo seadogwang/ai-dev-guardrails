@@ -24,4 +24,4 @@ jobs:
         with:
           node-version: 22
       - name: Run toolkit tests
-        run: node --test init.test.mjs runtime.test.mjs project.test.mjs
+        run: npm test
