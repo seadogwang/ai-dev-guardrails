@@ -97,6 +97,7 @@ See [ROADMAP.md](ROADMAP.md) for the full v1 scope, release gates and later mile
 - [What this prevents](docs/what-this-prevents.md) — failure modes and the evidence that exposes them.
 - [Client recipes](clients/README.md) — verified entry-point recipes for Cursor and Copilot.
 - [Scripts and CI](docs/automation.md) — JSON output, exit codes and CI examples.
+- [Installation and troubleshooting](docs/installation.md) — Windows, Linux and macOS setup and fixes.
 - [简体中文 README](README.md) — the detailed reference for the current toolchain and generated project.
 - [Roadmap](ROADMAP.md) — what v1 includes, excludes and plans next.
 - [Contributing](CONTRIBUTING.md)

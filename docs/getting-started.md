@@ -13,6 +13,8 @@ AI Dev Guardrails turns recurring AI development failures into repository rules,
 
 Initialization creates files and directories. It does not build an application, install hooks or CI, commit, push or call external services.
 
+Platform-specific setup and troubleshooting are covered in [Installation and troubleshooting](installation.md).
+
 ## 1. Get the toolkit
 
 Use the GitHub repository directly (`Code → Download ZIP`) or clone it:
@@ -112,6 +114,7 @@ For an existing repository, use `existing.example.json` and review the preview b
 - [What this prevents](what-this-prevents.md) — six failure modes and the checks that surface them.
 - [Client recipes](../clients/README.md) — thin Cursor and Copilot entry points.
 - [Scripts and CI](automation.md) — JSON output, exit codes and CI examples.
+- [Installation and troubleshooting](installation.md) — Windows, Linux and macOS setup and fixes.
 - [README](../README.md) — Chinese reference for the toolchain and generated project.
 - [English README](../README.en.md) — feature overview and repository layout.
 - [Roadmap](../ROADMAP.md) — release scope and later milestones.

@@ -13,6 +13,8 @@ English: [Getting started](getting-started.md)
 
 初始化只创建文件和目录。它不会构建应用，不会自动安装 hooks 或 CI，不会提交、推送或调用外部服务。
 
+各平台的安装与排障见 [安装与排障](installation.zh-CN.md)。
+
 ## 1. 获取工具
 
 直接在 GitHub 上使用 `Code → Download ZIP`，或 clone：
@@ -112,6 +114,7 @@ Hooks 和 CI 不会自动安装。启用前先阅读 `.ai/gates/README.md` 和 `
 - [这个工具防止什么](what-this-prevents.zh-CN.md) — 六类失败模式和对应的检查；
 - [客户端 recipe](../clients/README.zh-CN.md) — Cursor 与 Copilot 的薄入口；
 - [脚本与 CI](automation.zh-CN.md) — JSON 输出、退出码和 CI 示例；
+- [安装与排障](installation.zh-CN.md) — Windows、Linux、macOS 的安装与常见问题。
 - [README](../README.md) — 中文工具链与生成项目说明；
 - [English README](../README.en.md) — 功能概览与仓库结构；
 - [路线图](../ROADMAP.md) — 发布范围与后续里程碑；
