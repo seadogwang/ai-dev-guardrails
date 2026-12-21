@@ -371,7 +371,7 @@ Start from [intake](intake.md): it lists the twelve domains, what to ask, and wh
   if(write)result.validation=checkAssets(target);
   return result;
 }
-export const INIT_USAGE = `Usage: ai-dev-guardrails init --config <path> --target <existing-directory> [--write | --check] [--upgrade]
+export const INIT_USAGE = `Usage: ai-dev-guardrails init --config <path> --target <existing-directory> [--write | --check] [--upgrade] [--json]
 
 Options:
   --config <path>   Local config path or bundled example name
@@ -379,12 +379,14 @@ Options:
   --write           Write generated files, then run the read-only self-check
   --check           Compare the generated baseline only
   --upgrade         Upgrade a previously generated project
+  --json            Print a machine-readable JSON result instead of human output
 
 Bundled examples: existing.example.json, project.example.json, cloud.example.json, workspace.example.json`;
 
 const BUNDLED_EXAMPLES = new Set(['existing.example.json', 'project.example.json', 'cloud.example.json', 'workspace.example.json']);
 
 export function runInitCli(argv = process.argv.slice(2)) {
+  const wantsJson = argv.includes('--json');
   try {
     if (argv.length === 1 && (argv[0] === '--help' || argv[0] === '-h')) {
       console.log(INIT_USAGE);
@@ -397,7 +399,7 @@ export function runInitCli(argv = process.argv.slice(2)) {
     const args = [...argv], opts = {};
     while (args.length) {
       const arg = args.shift();
-      if (arg === '--write' || arg === '--check' || arg === '--upgrade') opts[arg.slice(2)] = true;
+      if (arg === '--write' || arg === '--check' || arg === '--upgrade' || arg === '--json') opts[arg.slice(2)] = true;
       else if (arg === '--config' || arg === '--target') {
         const value = args.shift(); if (!value || value.startsWith('--')) fail(`Missing argument: ${arg}`); opts[arg.slice(2)] = value;
       } else fail(`Unknown argument: ${arg}`);
@@ -409,6 +411,30 @@ export function runInitCli(argv = process.argv.slice(2)) {
     }
     opts.config = parseJson(fs.readFileSync(opts.config,'utf8'));
     const plan = initialize(opts);
+    if (opts.json) {
+      const toolReport = opts.write ? probeTools(opts.target) : undefined;
+      const validationOk = plan.validation ? plan.validation.ok !== false : true;
+      const payload = {
+        schemaVersion: 1,
+        tool: 'ai-dev-guardrails',
+        version,
+        command: 'init',
+        ok: validationOk,
+        action: opts.write ? 'write' : opts.check ? 'check' : 'preview',
+        upgradeRequested: !!opts.upgrade,
+        mode: plan.mode,
+        target: path.resolve(opts.target),
+        files: plan.map((p) => ({ path: p.name, state: p.state })),
+        errors: [],
+        skipped: plan.skipped ?? [],
+      };
+      if (plan.directoryPlan) payload.directories = plan.directoryPlan;
+      if (plan.upgrade) payload.upgradeReport = plan.upgrade;
+      if (plan.validation) payload.validation = plan.validation;
+      if (toolReport) payload.tooling = toolReport;
+      console.log(JSON.stringify(payload, null, 2));
+      return validationOk ? 0 : 1;
+    }
     for (const p of plan) {
       console.log(`${p.state}: ${p.name}`);
       if (!opts.write && !opts.check && (p.state === 'create' || p.state === 'update')) console.log(p.body);
@@ -431,7 +457,14 @@ export function runInitCli(argv = process.argv.slice(2)) {
     }
     console.log(opts.write ? 'Files generated; inspect self-check and pending adoption before readiness. No Hooks/CI/commit/push enabled.' : opts.check ? 'Baseline consistency check passed (not a business compliance check).' : 'Preview only; nothing written, including Git and project directories.');
     return exitCode;
-  } catch (e) { console.error(e.message); return 1; }
+  } catch (e) {
+    if (wantsJson) {
+      console.log(JSON.stringify({ schemaVersion: 1, tool: 'ai-dev-guardrails', version, command: 'init', ok: false, errors: [e.message] }, null, 2));
+    } else {
+      console.error(e.message);
+    }
+    return 1;
+  }
 }
 
 const invokedDirectly = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

@@ -31,6 +31,7 @@ test("npm CLI exposes the package version and init usage", () => {
   const help = run(["--help"]);
   assert.equal(help.status, 0);
   assert.match(help.stdout, /Usage: ai-dev-guardrails init --config/);
+  assert.match(help.stdout, /Usage: ai-dev-guardrails doctor \[--json\]/);
   assert.match(help.stdout, /Bundled examples: existing\.example\.json, project\.example\.json/);
   assert.doesNotMatch(help.stdout, /\bnpx\b/);
   assert.match(help.stdout, /node bin\/ai-dev-guardrails\.mjs init/);
@@ -72,4 +73,87 @@ test("init resolves a bundled example config from another working directory", (t
   assert.match(result.stdout, /Preview only; nothing written/);
   assert.deepEqual(fs.readdirSync(work), []);
   assert.deepEqual(fs.readdirSync(target), []);
+});
+
+test("init --json emits a machine-readable preview and writes nothing", (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "guardrails-cli-json-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const work = path.join(root, "work");
+  const target = path.join(root, "target");
+  fs.mkdirSync(work);
+  fs.mkdirSync(target);
+
+  const result = run(["init", "--config", "project.example.json", "--target", target, "--json"], work);
+  assert.equal(result.status, 0, result.stderr);
+  const payload = JSON.parse(result.stdout);
+  assert.equal(payload.schemaVersion, 1);
+  assert.equal(payload.tool, "ai-dev-guardrails");
+  assert.equal(payload.command, "init");
+  assert.equal(payload.ok, true);
+  assert.equal(payload.action, "preview");
+  assert.ok(Array.isArray(payload.files));
+  assert.ok(payload.files.some((file) => file.path === "AGENTS.md" && file.state === "create"));
+  assert.deepEqual(fs.readdirSync(work), []);
+  assert.deepEqual(fs.readdirSync(target), []);
+});
+
+test("init --json --write exposes validation and tool prerequisites", (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "guardrails-cli-json-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const work = path.join(root, "work");
+  const target = path.join(root, "target");
+  fs.mkdirSync(work);
+  fs.mkdirSync(target);
+
+  const result = run(["init", "--config", "project.example.json", "--target", target, "--write", "--json"], work);
+  assert.equal(result.status, 0, result.stderr);
+  const payload = JSON.parse(result.stdout);
+  assert.equal(payload.action, "write");
+  assert.equal(payload.ok, true);
+  assert.equal(payload.validation.ok, true);
+  assert.ok(Array.isArray(payload.tooling.missingRequired));
+  assert.equal(fs.existsSync(path.join(target, ".ai", "project.json")), true);
+  assert.equal(payload.skipped.length, 0);
+
+  const upgrade = run(["init", "--config", "project.example.json", "--target", target, "--upgrade", "--json"], work);
+  assert.equal(upgrade.status, 0, upgrade.stderr);
+  const upgradePayload = JSON.parse(upgrade.stdout);
+  assert.equal(upgradePayload.upgradeRequested, true);
+  assert.equal(typeof upgradePayload.upgradeReport, "object");
+  assert.ok(Array.isArray(upgradePayload.upgradeReport.kept));
+});
+
+test("init --json reports failures as JSON with a nonzero exit", () => {
+  const result = run(["init", "--json"]);
+  assert.equal(result.status, 1);
+  const payload = JSON.parse(result.stdout);
+  assert.equal(payload.schemaVersion, 1);
+  assert.equal(payload.command, "init");
+  assert.equal(payload.ok, false);
+  assert.match(payload.errors[0], /Usage: ai-dev-guardrails init --config/);
+});
+
+test("doctor reports environment details as JSON and supports help", () => {
+  const result = run(["doctor", "--json"]);
+  assert.equal(result.status, 0, result.stderr);
+  const payload = JSON.parse(result.stdout);
+  assert.equal(payload.schemaVersion, 1);
+  assert.equal(payload.command, "doctor");
+  assert.equal(payload.ok, true);
+  assert.equal(payload.node.ok, true);
+  assert.equal(payload.git.available, true);
+  assert.equal(payload.bundle.ok, true);
+  assert.equal(typeof payload.platform.os, "string");
+
+  const help = run(["doctor", "--help"]);
+  assert.equal(help.status, 0);
+  assert.match(help.stdout, /Usage: ai-dev-guardrails doctor \[--json\]/);
+});
+
+test("doctor reports unknown options as JSON when requested", () => {
+  const result = run(["doctor", "--json", "--unknown"]);
+  assert.equal(result.status, 1);
+  const payload = JSON.parse(result.stdout);
+  assert.equal(payload.ok, false);
+  assert.match(payload.errors[0], /Unknown argument: --unknown/);
 });

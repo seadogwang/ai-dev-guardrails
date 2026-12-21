@@ -26,6 +26,7 @@ cd ai-dev-guardrails
 
 ```sh
 node bin/ai-dev-guardrails.mjs --help
+node bin/ai-dev-guardrails.mjs doctor
 ```
 
 ## 2. 选择示例配置
@@ -110,6 +111,7 @@ Hooks 和 CI 不会自动安装。启用前先阅读 `.ai/gates/README.md` 和 `
 - [示例项目](../samples/java-spring/README.md) — 带生成 guardrails 的小型 Spring Boot 应用；
 - [这个工具防止什么](what-this-prevents.zh-CN.md) — 六类失败模式和对应的检查；
 - [客户端 recipe](../clients/README.zh-CN.md) — Cursor 与 Copilot 的薄入口；
+- [脚本与 CI](automation.zh-CN.md) — JSON 输出、退出码和 CI 示例；
 - [README](../README.md) — 中文工具链与生成项目说明；
 - [English README](../README.en.md) — 功能概览与仓库结构；
 - [路线图](../ROADMAP.md) — 发布范围与后续里程碑；

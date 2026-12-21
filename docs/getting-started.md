@@ -26,6 +26,7 @@ The local entry point works without installing anything:
 
 ```sh
 node bin/ai-dev-guardrails.mjs --help
+node bin/ai-dev-guardrails.mjs doctor
 ```
 
 ## 2. Choose a starter configuration
@@ -110,6 +111,7 @@ For an existing repository, use `existing.example.json` and review the preview b
 - [Sample project](../samples/java-spring/README.md) — a small Spring Boot app with generated guardrails.
 - [What this prevents](what-this-prevents.md) — six failure modes and the checks that surface them.
 - [Client recipes](../clients/README.md) — thin Cursor and Copilot entry points.
+- [Scripts and CI](automation.md) — JSON output, exit codes and CI examples.
 - [README](../README.md) — Chinese reference for the toolchain and generated project.
 - [English README](../README.en.md) — feature overview and repository layout.
 - [Roadmap](../ROADMAP.md) — release scope and later milestones.
