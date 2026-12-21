@@ -1,0 +1,15 @@
+---
+description: Load the repository AI Dev Guardrails before planning or changing code
+alwaysApply: true
+---
+
+# AI Dev Guardrails
+
+Before planning or changing files, read the canonical repository instructions:
+
+- `.ai/instructions/core.md`
+- `.ai/instructions/workspace.md`
+- `.ai/README.md` for routing to topics, workflows and project rules
+- `.ai/rules/project/` for project-owned rules
+
+Follow the configured Kiro workflow and the project rules. Do not invent approvals, evidence, test results or completed checks. The canonical rules live under `.ai/`; this file is only a client entry point and must not duplicate or override them.

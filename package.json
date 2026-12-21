@@ -41,6 +41,6 @@
     "*.example.json"
   ],
   "scripts": {
-    "test": "node --test init.test.mjs runtime.test.mjs project.test.mjs cli.test.mjs"
+    "test": "node --test init.test.mjs runtime.test.mjs project.test.mjs cli.test.mjs clients.test.mjs"
   }
 }

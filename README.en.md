@@ -82,6 +82,7 @@ See [ROADMAP.md](ROADMAP.md) for the full v1 scope, release gates and later mile
 | `templates/` | Reusable standards, topics, workflows and report templates |
 | `references/` | Intake, delivery and technology-baseline guidance |
 | `docs/` | Task-oriented getting-started and adoption guides |
+| `clients/` | Copy-in Cursor and Copilot entry-point recipes |
 | `samples/java-spring/` | Small runnable Spring Boot sample with generated guardrails |
 | `assets/` | Kiro skills and writing prompts with their source manifests |
 | `*.test.mjs` | The toolkit's regression suite |
@@ -94,6 +95,7 @@ See [ROADMAP.md](ROADMAP.md) for the full v1 scope, release gates and later mile
 - [快速开始（中文）](docs/getting-started.zh-CN.md) — 中文首次使用指南。
 - [Sample project](samples/java-spring/README.md) — a small Spring Boot app with generated guardrails.
 - [What this prevents](docs/what-this-prevents.md) — failure modes and the evidence that exposes them.
+- [Client recipes](clients/README.md) — verified entry-point recipes for Cursor and Copilot.
 - [简体中文 README](README.md) — the detailed reference for the current toolchain and generated project.
 - [Roadmap](ROADMAP.md) — what v1 includes, excludes and plans next.
 - [Contributing](CONTRIBUTING.md)
