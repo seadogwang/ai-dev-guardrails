@@ -141,6 +141,9 @@ test('code normalization rules: each shape is caught, at the strength that was d
   assert.deepEqual(rules('String s = input.toLowerCase(Locale.ROOT);'),['CODE-CASE-CONVERSION:review']);
   // An explicit locale is still a conversion the reader must be told about; it is not a way round the rule.
   assert.deepEqual(rules('String s = input.toUpperCase(Locale.ROOT);'),['CODE-CASE-CONVERSION:review']);
+  // A method reference is also a conversion point; the rule must not depend on the call spelling.
+  assert.deepEqual(rules('Function<String, String> lower = String::toLowerCase;'),['CODE-CASE-CONVERSION:review']);
+  assert.deepEqual(rules('values.stream().map(String::toUpperCase).toList();'),['CODE-CASE-CONVERSION:review']);
   // SQL case functions in Java text, mapper XML and DDL alike. They are info: reported, never a reason to stop.
   assert.deepEqual(candidates('WHERE lower(campaign_code) = lower(#{code})','src/main/resources/mapper/CampaignMapper.xml').map(f=>f.rule+':'+f.severity),['CODE-SQL-CASE-FUNCTION:info']);
   assert.deepEqual(candidates('SELECT name FROM t WHERE UPPER(name) = UPPER(?)','src/main/java/com/x/A.java').map(f=>f.rule+':'+f.severity),['CODE-SQL-CASE-FUNCTION:info']);
@@ -286,6 +289,18 @@ test('a guard the change removes is reported, and it is information rather than 
   assert.ok(decorate(r.findings)[0].advice.includes('moved'),'the advice says what to confirm');
   // A removed comment that merely mentions a guard is not a removed guard.
   assert.deepEqual(candidates('class A {}\n','src/main/java/com/x/A.java',null,[],[{line:1,text:'// raw.trim() happens upstream'}]),[]);
+});
+test('a removed case-conversion method reference is reported as information',t=>{
+  const root=fixture(t,[]);repo(root);
+  const file='src/main/java/demo/Names.java';
+  fs.mkdirSync(path.join(root,'src/main/java/demo'),{recursive:true});
+  fs.writeFileSync(path.join(root,file),'package demo;\nclass Names {\n  Object lower = String::toLowerCase;\n}\n');
+  git(root,'add','.');git(root,'commit','-qm','base');
+  fs.writeFileSync(path.join(root,file),'package demo;\nclass Names {\n}\n');
+  git(root,'add','.');
+  const r=scan(root,{staged:true,strict:true});
+  assert.deepEqual(r.findings.map(f=>f.rule+':'+f.severity),['CODE-GUARD-REMOVED:info']);
+  assert.equal(r.ok,true,JSON.stringify(r.findings));
 });
 test('SQL statement hints are information: aggregates and unfiltered row scans are listed and stop nothing',t=>{
   const root=fixture(t,[]);repo(root);
@@ -786,6 +801,22 @@ test('the commit-time gate enforces project rules on staged files only',t=>{
   fs.writeFileSync(path.join(child,'Clean.java'),'// fine\n');
   git(root,'add','src/Clean.java');
   assert.equal(gate(root,'pre-commit').ok,true,'legacy file is no longer in scope');
+});
+test('the commit-time gate keeps non-ASCII and spaced staged paths',t=>{
+  const root=fixture(t),child=path.join(root,'src');
+  fs.mkdirSync(child,{recursive:true});
+  const probe=path.join(root,'.ai/checks/staged-probe.mjs');
+  fs.writeFileSync(probe,'import fs from "node:fs";const a=process.argv;const i=a.indexOf("--files");const scope=i>-1?a[i+1].split(";").filter(Boolean):null;const out=[];for(const p of (scope??fs.readdirSync("src").map(n=>"src/"+n))){try{if(fs.readFileSync(p,"utf8").includes("BAD"))out.push({file:p,message:"bad token "+p})}catch{}}console.log(JSON.stringify({findings:out}));');
+  repo(root);
+  git(root,'config','core.quotePath','true');
+  fs.writeFileSync(path.join(child,'中文.java'),'// BAD token\n');
+  fs.writeFileSync(path.join(child,'A B.java'),'// BAD token\n');
+  git(root,'add','src/中文.java','src/A B.java');
+  const blocked=gate(root,'pre-commit');
+  assert.equal(blocked.staged,2);
+  assert.equal(blocked.ok,false,JSON.stringify(blocked));
+  assert.ok(blocked.checks.errors.some(e=>e.includes('src/中文.java')),JSON.stringify(blocked.checks.errors));
+  assert.ok(blocked.checks.errors.some(e=>e.includes('src/A B.java')),JSON.stringify(blocked.checks.errors));
 });
 test('a confirmed domain must link its rules and each rule must link back',t=>{
   const root=fixture(t),dir=path.join(root,'.ai/rules/project'),router=path.join(dir,'README.md');

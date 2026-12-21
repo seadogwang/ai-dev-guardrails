@@ -57,8 +57,9 @@ export function insideRoot(root, value, kind) {
   if (kind && !(kind === 'file' ? fs.statSync(abs).isFile() : fs.statSync(abs).isDirectory())) throw Error(`Expected ${kind}`);
   return abs;
 }
+const GIT_CONFIG = ['-c','core.quotePath=false','-c','diff.noprefix=false','-c','diff.mnemonicPrefix=false'];
 export function git(root,args,allowFailure=false,options={}) {
-  const r=spawnSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024,windowsHide:true,...options});
+  const r=spawnSync('git',[...GIT_CONFIG,...args],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024,windowsHide:true,...options});
   if((r.error || r.status!==0) && !allowFailure) throw Error('Git operation failed');
   return r.status===0?r.stdout:null;
 }

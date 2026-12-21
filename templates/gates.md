@@ -88,7 +88,7 @@ A skipped or tautological test is how a failing suite is made green without fixi
 | Rule | Severity | Shape it recognises |
 |---|---|---|
 | `CODE-SQL-CASE-FUNCTION` | info | `lower(`, `upper(`, `initcap(`, `ILIKE` in a query or DDL — the database is normalising a code column. Reported, never a reason to stop: search matching and expression indexes are legitimate; say why in review |
-| `CODE-CASE-CONVERSION` | review | `.toUpperCase(` / `.toLowerCase(` on a code value, outside the contract library. Under the hooks this stops the commit and passes only through an exact, human-approved exception that states why this point must convert |
+| `CODE-CASE-CONVERSION` | review | `.toUpperCase(` / `.toLowerCase(` on a code value, or a method reference such as `String::toLowerCase`, outside the contract library. Under the hooks this stops the commit and passes only through an exact, human-approved exception that states why this point must convert |
 | `CODE-CASE-INSENSITIVE` | review | `.equalsIgnoreCase(` — it hides values that do not agree instead of proving they match |
 | `CODE-DB-ROUTINE` | blocking | `CREATE [OR REPLACE] [CONSTRAINT] TRIGGER / FUNCTION / PROCEDURE`. New database routines are refused; the logic belongs in application code. An existing one is kept only through its own reviewed exception |
 | `CODE-MISSING-TO-EMPTY` | blocking | `.asText("")` — a missing value is turned into an empty string, moving the failure where no one is looking |

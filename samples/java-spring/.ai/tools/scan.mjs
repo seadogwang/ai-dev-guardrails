@@ -36,7 +36,7 @@ const RULES=[
   // only through an exact, human-approved exception that states why; a new database routine and a missing
   // value turned into an empty string are `blocking`. `code` rules read code files only (prose may quote the
   // bad pattern), skip test paths, and do not report a conversion inside the declared contract library.
-  ['CODE-CASE-CONVERSION','review','Case conversion of a code value outside the normalisation point','code',/\.(?:to(?:Upper|Lower)Case)\s*\(/],
+  ['CODE-CASE-CONVERSION','review','Case conversion of a code value outside the normalisation point','code',/\.(?:to(?:Upper|Lower)Case)\s*\(|\b[\w$]+\s*::\s*to(?:Upper|Lower)Case\b/],
   ['CODE-CASE-INSENSITIVE','review','Case-insensitive comparison hides values that do not agree','code',/\.equalsIgnoreCase\s*\(/],
   ['CODE-SQL-CASE-FUNCTION','info','Case function in SQL: the database is normalising a code column','code',/(?<![\w.])(?:lower|upper|initcap)\s*\(|(?<!\w)ilike\b/i],
   ['CODE-DB-ROUTINE','blocking','New trigger, function or procedure','code',/\bcreate\s+(?:or\s+replace\s+)?(?:constraint\s+)?(?:trigger|function|procedure)\b/i],
@@ -176,7 +176,7 @@ const AGGREGATE=/\b(COUNT|SUM|AVG|MIN|MAX)\s*\(/gi;
 const BLOCK_RULES=[['EMPTY-CATCH','review','Empty catch block swallows the failure',/catch\s*\([^()]*\)\s*\{\s*\}/g]];
 // A removed line that normalised or validated a value. Information only: a guard that moved is a
 // refactor, and the reviewer, not the scanner, decides which one this is.
-const GUARD=/\.\s*(?:trim|strip)\s*\(|\.\s*to(?:Upper|Lower)Case\s*\(|\brequireNonNull\s*\(|@(?:Valid|NotNull|NotBlank|NotEmpty)\b|\bLocale\.ROOT\b/;
+const GUARD=/\.\s*(?:trim|strip)\s*\(|\.\s*to(?:Upper|Lower)Case\s*\(|\b[\w$]+\s*::\s*to(?:Upper|Lower)Case\b|\brequireNonNull\s*\(|@(?:Valid|NotNull|NotBlank|NotEmpty)\b|\bLocale\.ROOT\b/;
 const COMMENT_LINE=/^\s*(?:\/\/|\*|\/\*|#|--)/;
 // SQL statement hints. `.sql` files and MyBatis mapper files only: a Java annotation is not analysed, so
 // a query written in an annotation is not judged. Both are `info` — reported, never a reason to stop.
