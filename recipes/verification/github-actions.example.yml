@@ -49,7 +49,7 @@ jobs:
         run: mvn -B -ntp pmd:cpd-check
 
       - name: PIT on selected core modules
-        run: mvn -B -ntp org.pitest:pitest-maven:mutationCoverage
+        run: mvn -B -ntp test-compile org.pitest:pitest-maven:mutationCoverage
 
       - name: Upload quality evidence
         if: always()

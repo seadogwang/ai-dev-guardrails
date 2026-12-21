@@ -64,6 +64,13 @@ The package names below are placeholders; point them at the selected core module
   <groupId>org.pitest</groupId>
   <artifactId>pitest-maven</artifactId>
   <version>${pitest.plugin.version}</version>
+  <dependencies>
+    <dependency>
+      <groupId>org.pitest</groupId>
+      <artifactId>pitest-junit5-plugin</artifactId>
+      <version>${pitest.junit5.version}</version>
+    </dependency>
+  </dependencies>
   <configuration>
     <targetClasses><param>com.example.core.*</param></targetClasses>
     <targetTests><param>com.example.core.*Test</param></targetTests>
@@ -72,11 +79,15 @@ The package names below are placeholders; point them at the selected core module
 </plugin>
 ```
 
-Run it manually or on a schedule:
+JUnit 5 projects need the `pitest-junit5-plugin` dependency shown above; JUnit 4 projects can remove it. Pin both versions.
+
+Run it manually or on a schedule after compiling the tests:
 
 ```sh
-mvn -B -ntp org.pitest:pitest-maven:mutationCoverage
+mvn -B -ntp test-compile org.pitest:pitest-maven:mutationCoverage
 ```
+
+On a clean checkout, invoking only the mutation goal can fail with `No mutations found` because the module has not been compiled yet. Either include `test-compile` as shown or bind PIT to a lifecycle phase after test compilation.
 
 Treat surviving mutants as review questions. The tool has no idea which business behavior the test cases must preserve, and a clean mutation report cannot certify that a requirement was understood.
 

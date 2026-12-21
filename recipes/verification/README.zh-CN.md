@@ -64,6 +64,13 @@ PIT 对核心代码做变异，并针对每个变异运行测试。它最适合�
   <groupId>org.pitest</groupId>
   <artifactId>pitest-maven</artifactId>
   <version>${pitest.plugin.version}</version>
+  <dependencies>
+    <dependency>
+      <groupId>org.pitest</groupId>
+      <artifactId>pitest-junit5-plugin</artifactId>
+      <version>${pitest.junit5.version}</version>
+    </dependency>
+  </dependencies>
   <configuration>
     <targetClasses><param>com.example.core.*</param></targetClasses>
     <targetTests><param>com.example.core.*Test</param></targetTests>
@@ -72,11 +79,15 @@ PIT 对核心代码做变异，并针对每个变异运行测试。它最适合�
 </plugin>
 ```
 
-手动或定时执行：
+JUnit 5 项目需要上面显示的 `pitest-junit5-plugin` 依赖；JUnit 4 项目可以移除它。两个版本都要固定。
+
+手动或定时执行前先编译测试：
 
 ```sh
-mvn -B -ntp org.pitest:pitest-maven:mutationCoverage
+mvn -B -ntp test-compile org.pitest:pitest-maven:mutationCoverage
 ```
+
+在干净检出的项目上，只调用变异 goal 会因为模块尚未编译而报 `No mutations found`。要么像上面一样包含 `test-compile`，要么把 PIT 绑定到测试编译之后的生命周期阶段。
 
 存活的变异体应当成为评审问题。工具不知道测试必须守住哪些业务行为；变异报告全绿也不能证明需求被正确理解。
 
