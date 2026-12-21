@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "source": "User-provided, user-validated Kiro skills; original bodies preserved from the supplied reference workspace",
+  "verifiedOn": "2026-11-08",
+  "skills": [
+    {
+      "name": "kiro-spec-design",
+      "description": "Create a comprehensive technical design for an approved specification",
+      "command": {
+        "path": ".claude/commands/kiro/spec-design.md",
+        "argumentHint": "<feature-name> [-y]"
+      },
+      "sha256": "4a53a73d4674ef7f14d1e2916e900310e1f03706757175cd551ec299e7d61660",
+      "file": "kiro-spec-design/SKILL.md"
+    },
+    {
+      "name": "kiro-spec-impl",
+      "description": "Execute selected specification tasks using test-driven development",
+      "command": {
+        "path": ".claude/commands/kiro/spec-impl.md",
+        "argumentHint": "<feature-name> [task-numbers]"
+      },
+      "sha256": "e46a1d1eceb22527a75cb9c8e1676375622759829015cffe6b8003854650e8e3",
+      "file": "kiro-spec-impl/SKILL.md"
+    },
+    {
+      "name": "kiro-spec-init",
+      "description": "Initialize a Kiro-style specification from a project description",
+      "command": {
+        "path": ".claude/commands/kiro/spec-init.md",
+        "argumentHint": "<project-description>"
+      },
+      "sha256": "ffa43fbd4a3ab37045057d96e33d9659b022b12616f5ab0b6de994eefeb59fdf",
+      "file": "kiro-spec-init/SKILL.md"
+    },
+    {
+      "name": "kiro-spec-requirements",
+      "description": "Generate and refine EARS requirements for a specification",
+      "command": {
+        "path": ".claude/commands/kiro/spec-requirements.md",
+        "argumentHint": "<feature-name>"
+      },
+      "sha256": "156bd2bc2c9fe14d1f31a0b97d87c8b003c028fd964c7bcafe73615ef66219c7",
+      "file": "kiro-spec-requirements/SKILL.md"
+    },
+    {
+      "name": "kiro-spec-status",
+      "description": "Report specification phase, approvals, and task progress",
+      "command": {
+        "path": ".claude/commands/kiro/spec-status.md",
+        "argumentHint": "<feature-name>"
+      },
+      "sha256": "31c78aa4f7393c3b325a2ed78f161ee43b31ff088a015cf1a6b4c029963ccbe2",
+      "file": "kiro-spec-status/SKILL.md"
+    },
+    {
+      "name": "kiro-spec-tasks",
+      "description": "Generate implementation tasks from approved requirements and design",
+      "command": {
+        "path": ".claude/commands/kiro/spec-tasks.md",
+        "argumentHint": "<feature-name> [-y]"
+      },
+      "sha256": "3f41e0059f42945e59339dd0a7e52f56d9e2ab23b2c1680b22a5994a06c10982",
+      "file": "kiro-spec-tasks/SKILL.md"
+    },
+    {
+      "name": "kiro-steering",
+      "description": "Create or update project steering documents from repository evidence",
+      "command": {
+        "path": ".claude/commands/kiro/steering.md",
+        "argumentHint": "[scope]"
+      },
+      "sha256": "61a52e201265a2871b643688fb7efda2125229e2b7dbf6743aed0d569b6000fc",
+      "file": "kiro-steering/SKILL.md"
+    },
+    {
+      "name": "kiro-steering-custom",
+      "description": "Create a focused custom steering document for a project concern",
+      "command": {
+        "path": ".claude/commands/kiro/steering-custom.md",
+        "argumentHint": "<steering-topic>"
+      },
+      "sha256": "984a0856076fea2056c9271f929c9cb16de6ea1c297732ffbfc711524bcf86fa",
+      "file": "kiro-steering-custom/SKILL.md"
+    },
+    {
+      "name": "kiro-validate-design",
+      "description": "Review a specification design and return a focused GO or NO-GO decision",
+      "command": {
+        "path": ".claude/commands/kiro/validate-design.md",
+        "argumentHint": "<feature-name>"
+      },
+      "sha256": "360d31c97990a5e1b5f4f4a8b475302eb03e2d8927c0376243c47a49bc9df8f1",
+      "file": "kiro-validate-design/SKILL.md"
+    },
+    {
+      "name": "kiro-validate-gap",
+      "description": "Analyze gaps between specification requirements and the current codebase",
+      "command": {
+        "path": ".claude/commands/kiro/validate-gap.md",
+        "argumentHint": "<feature-name>"
+      },
+      "sha256": "0d8708ebafa2bab510850176e54304f5b562281da279a870daa1ad09b5fcc2c6",
+      "file": "kiro-validate-gap/SKILL.md"
+    }
+  ]
+}

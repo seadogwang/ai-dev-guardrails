@@ -1,0 +1,10 @@
+target/
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.ai/reports/
+.claude/settings.local.json
+.ai/skills/**/scripts/.auth
+*.log

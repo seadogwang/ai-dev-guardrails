@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "status": "pending",
+  "reason": "Inventory cross-service HTTP/OpenFeign clients, provider controllers, shared contract versions and paired contract tests.",
+  "suite": null,
+  "contracts": []
+}

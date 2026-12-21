@@ -1,0 +1,946 @@
+{
+  "schemaVersion": 1,
+  "templateVersion": "1.0.0",
+  "instructionSources": [
+    ".ai/instructions/core.md",
+    ".ai/instructions/workspace.md"
+  ],
+  "assets": [
+    ".ai/project.json",
+    ".ai/instructions/core.md",
+    ".ai/instructions/workspace.md",
+    ".ai/references/project-evidence.md",
+    ".ai/references/tooling.md",
+    ".ai/rules/backend.md",
+    ".ai/rules/spec.md",
+    ".ai/rules/topics/architecture.md",
+    ".ai/rules/topics/naming.md",
+    ".ai/rules/topics/code-normalization.md",
+    ".ai/rules/topics/security.md",
+    ".ai/rules/topics/data.md",
+    ".ai/rules/topics/sql-functions-triggers.md",
+    ".ai/rules/topics/transactions.md",
+    ".ai/rules/topics/contracts.md",
+    ".ai/rules/topics/cross-service-contract.md",
+    ".ai/rules/topics/messaging.md",
+    ".ai/rules/topics/logging.md",
+    ".ai/rules/topics/capacity.md",
+    ".ai/rules/topics/testing.md",
+    ".ai/rules/topics/test-design.md",
+    ".ai/rules/topics/operations.md",
+    ".ai/rules/topics/governance.md",
+    ".ai/workflows/change.md",
+    ".ai/workflows/audit.md",
+    ".ai/workflows/field-trace.md",
+    ".ai/workflows/release.md",
+    ".ai/workflows/rule-maintenance.md",
+    ".ai/workflows/test-design.md",
+    ".ai/templates/change.md",
+    ".ai/templates/review.md",
+    ".ai/templates/release.md",
+    ".ai/tools/ai.mjs",
+    ".ai/tools/lib.mjs",
+    ".ai/tools/check.mjs",
+    ".ai/tools/scan.mjs",
+    ".ai/tools/verify.mjs",
+    ".ai/tools/gate.mjs",
+    ".ai/tools/sync.mjs",
+    ".ai/tools/policy.mjs",
+    ".ai/tools/tooling.mjs",
+    ".ai/tools/history.mjs",
+    ".ai/tools/migrations.mjs",
+    ".ai/tools/review.mjs",
+    ".ai/tools/repository-review.mjs",
+    ".ai/tools/message-review.mjs",
+    ".ai/tools/field-review.mjs",
+    ".ai/tools/live-fields.mjs",
+    ".ai/tools/contract-review.mjs",
+    ".ai/tools/wire-review.mjs",
+    ".ai/tools/ship.mjs",
+    ".ai/tools/ci.mjs",
+    ".ai/tools/pushverify.mjs",
+    ".ai/tools/README.md",
+    ".ai/gates/README.md",
+    ".ai/gates/exceptions.json",
+    ".ai/gates/config.json",
+    ".ai/ci/gitlab.yml",
+    ".ai/ci/github.yml",
+    ".ai/scan.json",
+    ".ai/verification.json",
+    ".ai/message-review.json",
+    ".ai/field-registry.json",
+    ".ai/contract-review.json",
+    ".ai/tooling.json",
+    ".ai/hooks/pre-commit",
+    ".ai/hooks/pre-push",
+    ".ai/hooks/commit-msg",
+    ".ai/adapters/modules/1.md",
+    ".ai/skills/kiro-spec-design/SKILL.md",
+    ".agents/skills/kiro-spec-design/SKILL.md",
+    ".ai/skills/kiro-spec-impl/SKILL.md",
+    ".agents/skills/kiro-spec-impl/SKILL.md",
+    ".ai/skills/kiro-spec-init/SKILL.md",
+    ".agents/skills/kiro-spec-init/SKILL.md",
+    ".ai/skills/kiro-spec-requirements/SKILL.md",
+    ".agents/skills/kiro-spec-requirements/SKILL.md",
+    ".ai/skills/kiro-spec-status/SKILL.md",
+    ".agents/skills/kiro-spec-status/SKILL.md",
+    ".ai/skills/kiro-spec-tasks/SKILL.md",
+    ".agents/skills/kiro-spec-tasks/SKILL.md",
+    ".ai/skills/kiro-steering/SKILL.md",
+    ".agents/skills/kiro-steering/SKILL.md",
+    ".ai/skills/kiro-steering-custom/SKILL.md",
+    ".agents/skills/kiro-steering-custom/SKILL.md",
+    ".ai/skills/kiro-validate-design/SKILL.md",
+    ".agents/skills/kiro-validate-design/SKILL.md",
+    ".ai/skills/kiro-validate-gap/SKILL.md",
+    ".agents/skills/kiro-validate-gap/SKILL.md",
+    ".ai/kiro-manifest.json",
+    ".ai/prompts/dev-mess/SKILL.md",
+    ".agents/skills/dev-mess/SKILL.md",
+    ".ai/prompts/func-test-mess/SKILL.md",
+    ".agents/skills/func-test-mess/SKILL.md",
+    ".ai/prompt-manifest.json",
+    ".kiro/specs/.gitkeep",
+    ".kiro/README.md",
+    ".ai/integrations.json",
+    ".ai/rules/git-tasks.md",
+    ".ai/intake.md",
+    ".ai/rules/project/README.md",
+    ".ai/checks/README.md",
+    ".ai/checks/no-db-triggers-procedures.mjs",
+    ".ai/checks/java-conventions.mjs",
+    ".ai/decisions.md",
+    ".ai/test-design.md",
+    ".ai/structure-plan.md",
+    ".ai/rules/java/archunit-checkstyle.md",
+    ".ai/rules/java/interfaces-errors.md",
+    ".ai/rules/java/language-structure.md",
+    ".ai/rules/java/logging.md",
+    ".ai/rules/java/persistence.md",
+    ".ai/rules/java/README.md",
+    ".ai/rules/java/spring-cloud.md",
+    ".ai/rules/java/transactions.md",
+    ".ai/rules/java/verification.md",
+    "docs/design/.gitkeep",
+    "docs/operations/.gitkeep",
+    "docs/requirements/.gitkeep",
+    "docs/testing/.gitkeep",
+    "src/main/java/com/example/sample/modules/greeting/api/.gitkeep",
+    "src/main/java/com/example/sample/modules/greeting/application/.gitkeep",
+    "src/main/java/com/example/sample/modules/greeting/domain/.gitkeep",
+    "src/main/java/com/example/sample/modules/greeting/infrastructure/.gitkeep",
+    "src/main/java/com/example/sample/shared/config/.gitkeep",
+    "src/main/java/com/example/sample/shared/error/.gitkeep",
+    "src/main/java/com/example/sample/shared/security/.gitkeep",
+    "src/main/resources/db/migration/.gitkeep",
+    "src/test/java/com/example/sample/.gitkeep",
+    "src/test/resources/.gitkeep",
+    ".gitignore",
+    ".ai/capability-catalog.json",
+    ".ai/coverage.json",
+    ".ai/assessment.md",
+    "AGENTS.md",
+    ".ai/README.md",
+    ".ai/registry.json",
+    ".ai/provenance.json"
+  ],
+  "routes": [
+    {
+      "id": "always",
+      "read": [
+        ".ai/instructions/core.md",
+        ".ai/instructions/workspace.md"
+      ]
+    },
+    {
+      "id": "project-evidence",
+      "read": [
+        ".ai/references/project-evidence.md",
+        ".ai/structure-plan.md"
+      ]
+    },
+    {
+      "id": "tooling",
+      "read": [
+        ".ai/references/tooling.md"
+      ]
+    },
+    {
+      "id": "intake",
+      "read": [
+        ".ai/intake.md"
+      ]
+    },
+    {
+      "id": "project-rules",
+      "read": [
+        ".ai/rules/project/README.md"
+      ]
+    },
+    {
+      "id": "project-checks",
+      "read": [
+        ".ai/checks/README.md"
+      ]
+    },
+    {
+      "id": "decisions",
+      "read": [
+        ".ai/decisions.md"
+      ]
+    },
+    {
+      "id": "test-design",
+      "read": [
+        ".ai/test-design.md"
+      ]
+    },
+    {
+      "id": "gate-policy",
+      "read": [
+        ".ai/gates/README.md",
+        ".ai/gates/config.json"
+      ]
+    },
+    {
+      "id": "ci-adoption",
+      "read": [
+        ".ai/ci/gitlab.yml",
+        ".ai/ci/github.yml"
+      ]
+    },
+    {
+      "id": "baseline-backend",
+      "read": [
+        ".ai/rules/backend.md"
+      ]
+    },
+    {
+      "id": "baseline-spec",
+      "read": [
+        ".ai/rules/spec.md"
+      ]
+    },
+    {
+      "id": "architecture",
+      "read": [
+        ".ai/rules/topics/architecture.md"
+      ]
+    },
+    {
+      "id": "naming",
+      "read": [
+        ".ai/rules/topics/naming.md"
+      ]
+    },
+    {
+      "id": "code-normalization",
+      "read": [
+        ".ai/rules/topics/code-normalization.md"
+      ]
+    },
+    {
+      "id": "security",
+      "read": [
+        ".ai/rules/topics/security.md"
+      ]
+    },
+    {
+      "id": "data",
+      "read": [
+        ".ai/rules/topics/data.md"
+      ]
+    },
+    {
+      "id": "sql-functions-triggers",
+      "read": [
+        ".ai/rules/topics/sql-functions-triggers.md"
+      ]
+    },
+    {
+      "id": "transactions",
+      "read": [
+        ".ai/rules/topics/transactions.md"
+      ]
+    },
+    {
+      "id": "contracts",
+      "read": [
+        ".ai/rules/topics/contracts.md"
+      ]
+    },
+    {
+      "id": "cross-service-contract",
+      "read": [
+        ".ai/rules/topics/cross-service-contract.md"
+      ]
+    },
+    {
+      "id": "messaging",
+      "read": [
+        ".ai/rules/topics/messaging.md"
+      ]
+    },
+    {
+      "id": "logging",
+      "read": [
+        ".ai/rules/topics/logging.md"
+      ]
+    },
+    {
+      "id": "capacity",
+      "read": [
+        ".ai/rules/topics/capacity.md"
+      ]
+    },
+    {
+      "id": "testing",
+      "read": [
+        ".ai/rules/topics/testing.md"
+      ]
+    },
+    {
+      "id": "test-design",
+      "read": [
+        ".ai/rules/topics/test-design.md"
+      ]
+    },
+    {
+      "id": "operations",
+      "read": [
+        ".ai/rules/topics/operations.md"
+      ]
+    },
+    {
+      "id": "governance",
+      "read": [
+        ".ai/rules/topics/governance.md"
+      ]
+    },
+    {
+      "id": "workflow-change",
+      "read": [
+        ".ai/workflows/change.md"
+      ]
+    },
+    {
+      "id": "workflow-audit",
+      "read": [
+        ".ai/workflows/audit.md"
+      ]
+    },
+    {
+      "id": "workflow-field-trace",
+      "read": [
+        ".ai/workflows/field-trace.md"
+      ]
+    },
+    {
+      "id": "workflow-release",
+      "read": [
+        ".ai/workflows/release.md"
+      ]
+    },
+    {
+      "id": "workflow-rule-maintenance",
+      "read": [
+        ".ai/workflows/rule-maintenance.md"
+      ]
+    },
+    {
+      "id": "workflow-test-design",
+      "read": [
+        ".ai/workflows/test-design.md"
+      ]
+    },
+    {
+      "id": "module-1",
+      "read": [
+        ".ai/adapters/modules/1.md"
+      ]
+    },
+    {
+      "id": "kiro-skills",
+      "read": [
+        ".ai/skills/kiro-spec-design/SKILL.md",
+        ".ai/skills/kiro-spec-impl/SKILL.md",
+        ".ai/skills/kiro-spec-init/SKILL.md",
+        ".ai/skills/kiro-spec-requirements/SKILL.md",
+        ".ai/skills/kiro-spec-status/SKILL.md",
+        ".ai/skills/kiro-spec-tasks/SKILL.md",
+        ".ai/skills/kiro-steering/SKILL.md",
+        ".ai/skills/kiro-steering-custom/SKILL.md",
+        ".ai/skills/kiro-validate-design/SKILL.md",
+        ".ai/skills/kiro-validate-gap/SKILL.md"
+      ]
+    },
+    {
+      "id": "mess-prompts",
+      "read": [
+        ".ai/prompts/dev-mess/SKILL.md",
+        ".ai/prompts/func-test-mess/SKILL.md"
+      ]
+    },
+    {
+      "id": "git-tasks",
+      "read": [
+        ".ai/rules/git-tasks.md"
+      ]
+    },
+    {
+      "id": "java-0",
+      "read": [
+        ".ai/rules/java/archunit-checkstyle.md"
+      ]
+    },
+    {
+      "id": "java-1",
+      "read": [
+        ".ai/rules/java/interfaces-errors.md"
+      ]
+    },
+    {
+      "id": "java-2",
+      "read": [
+        ".ai/rules/java/language-structure.md"
+      ]
+    },
+    {
+      "id": "java-3",
+      "read": [
+        ".ai/rules/java/logging.md"
+      ]
+    },
+    {
+      "id": "java-4",
+      "read": [
+        ".ai/rules/java/persistence.md"
+      ]
+    },
+    {
+      "id": "java-5",
+      "read": [
+        ".ai/rules/java/README.md"
+      ]
+    },
+    {
+      "id": "java-6",
+      "read": [
+        ".ai/rules/java/spring-cloud.md"
+      ]
+    },
+    {
+      "id": "java-7",
+      "read": [
+        ".ai/rules/java/transactions.md"
+      ]
+    },
+    {
+      "id": "java-8",
+      "read": [
+        ".ai/rules/java/verification.md"
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "id": "agents",
+      "path": "AGENTS.md"
+    }
+  ],
+  "modules": [
+    {
+      "path": ".",
+      "adapter": ".ai/adapters/modules/1.md",
+      "status": "pending",
+      "evidence": [],
+      "reason": "Inspect actual entrypoints, scope, writes, contracts, logs and test discovery before confirming adaptation."
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "architecture",
+      "status": "included",
+      "reason": "Generic rule generated; project evidence/adaptation still required.",
+      "assets": [
+        ".ai/rules/topics/architecture.md"
+      ]
+    },
+    {
+      "id": "naming",
+      "status": "included",
+      "reason": "Generic rule generated; project evidence/adaptation still required.",
+      "assets": [
+        ".ai/rules/topics/naming.md"
+      ]
+    },
+    {
+      "id": "code-normalization",
+      "status": "included",
+      "reason": "Generic rule generated; project evidence/adaptation still required.",
+      "assets": [
+        ".ai/rules/topics/code-normalization.md"
+      ]
+    },
+    {
+      "id": "security",
+      "status": "included",
+      "reason": "Generic rule generated; project evidence/adaptation still required.",
+      "assets": [
+        ".ai/rules/topics/security.md"
+      ]
+    },
+    {
+      "id": "data",
+      "status": "included",
+      "reason": "Generic rule generated; project evidence/adaptation still required.",
+      "assets": [
+        ".ai/rules/topics/data.md"
+      ]
+    },
+    {
+      "id": "sql-functions-triggers",
+      "status": "included",
+      "reason": "Generic rule generated; project evidence/adaptation still required.",
+      "assets": [
+        ".ai/rules/topics/sql-functions-triggers.md"
+      ]
+    },
+    {
+      "id": "transactions",
+      "status": "included",
+      "reason": "Generic rule generated; project evidence/adaptation still required.",
+      "assets": [
+        ".ai/rules/topics/transactions.md"
+      ]
+    },
+    {
+      "id": "contracts",
+      "status": "included",
+      "reason": "Generic rule generated; project evidence/adaptation still required.",
+      "assets": [
+        ".ai/rules/topics/contracts.md"
+      ]
+    },
+    {
+      "id": "cross-service-contract",
+      "status": "included",
+      "reason": "Generic rule generated; project evidence/adaptation still required.",
+      "assets": [
+        ".ai/rules/topics/cross-service-contract.md"
+      ]
+    },
+    {
+      "id": "messaging",
+      "status": "included",
+      "reason": "Generic rule generated; project evidence/adaptation still required.",
+      "assets": [
+        ".ai/rules/topics/messaging.md"
+      ]
+    },
+    {
+      "id": "logging",
+      "status": "included",
+      "reason": "Generic rule generated; project evidence/adaptation still required.",
+      "assets": [
+        ".ai/rules/topics/logging.md"
+      ]
+    },
+    {
+      "id": "capacity",
+      "status": "included",
+      "reason": "Generic rule generated; project evidence/adaptation still required.",
+      "assets": [
+        ".ai/rules/topics/capacity.md"
+      ]
+    },
+    {
+      "id": "testing",
+      "status": "included",
+      "reason": "Generic rule generated; project evidence/adaptation still required.",
+      "assets": [
+        ".ai/rules/topics/testing.md"
+      ]
+    },
+    {
+      "id": "test-design",
+      "status": "included",
+      "reason": "Generic rule generated; project evidence/adaptation still required.",
+      "assets": [
+        ".ai/rules/topics/test-design.md",
+        ".ai/test-design.md"
+      ]
+    },
+    {
+      "id": "operations",
+      "status": "included",
+      "reason": "Generic rule generated; project evidence/adaptation still required.",
+      "assets": [
+        ".ai/rules/topics/operations.md"
+      ]
+    },
+    {
+      "id": "governance",
+      "status": "included",
+      "reason": "Generic rule generated; project evidence/adaptation still required.",
+      "assets": [
+        ".ai/rules/topics/governance.md"
+      ]
+    },
+    {
+      "id": "ui-foundations",
+      "status": "not-applicable",
+      "reason": "Profile frontend not selected; revisit if project scope changes.",
+      "assets": []
+    },
+    {
+      "id": "ui-interactions",
+      "status": "not-applicable",
+      "reason": "Profile frontend not selected; revisit if project scope changes.",
+      "assets": []
+    },
+    {
+      "id": "ui-review",
+      "status": "not-applicable",
+      "reason": "Profile frontend not selected; revisit if project scope changes.",
+      "assets": []
+    },
+    {
+      "id": "workflow-change",
+      "status": "included",
+      "reason": "Portable execution protocol generated; project authorization still applies.",
+      "assets": [
+        ".ai/workflows/change.md"
+      ]
+    },
+    {
+      "id": "workflow-audit",
+      "status": "included",
+      "reason": "Portable execution protocol generated; project authorization still applies.",
+      "assets": [
+        ".ai/workflows/audit.md"
+      ]
+    },
+    {
+      "id": "workflow-field-trace",
+      "status": "included",
+      "reason": "Portable execution protocol generated; project authorization still applies.",
+      "assets": [
+        ".ai/workflows/field-trace.md"
+      ]
+    },
+    {
+      "id": "workflow-release",
+      "status": "included",
+      "reason": "Portable execution protocol generated; project authorization still applies.",
+      "assets": [
+        ".ai/workflows/release.md"
+      ]
+    },
+    {
+      "id": "workflow-rule-maintenance",
+      "status": "included",
+      "reason": "Portable execution protocol generated; project authorization still applies.",
+      "assets": [
+        ".ai/workflows/rule-maintenance.md"
+      ]
+    },
+    {
+      "id": "workflow-test-design",
+      "status": "included",
+      "reason": "Portable execution protocol generated; project authorization still applies.",
+      "assets": [
+        ".ai/workflows/test-design.md"
+      ]
+    },
+    {
+      "id": "module-adapters",
+      "status": "included",
+      "reason": "Generic capability included; inspect documented limitations.",
+      "assets": [
+        ".ai/adapters/modules/1.md"
+      ]
+    },
+    {
+      "id": "kiro-skills",
+      "status": "included",
+      "reason": "Generic capability included; inspect documented limitations.",
+      "assets": [
+        ".ai/skills/kiro-spec-design/SKILL.md",
+        ".ai/skills/kiro-spec-impl/SKILL.md",
+        ".ai/skills/kiro-spec-init/SKILL.md",
+        ".ai/skills/kiro-spec-requirements/SKILL.md",
+        ".ai/skills/kiro-spec-status/SKILL.md",
+        ".ai/skills/kiro-spec-tasks/SKILL.md",
+        ".ai/skills/kiro-steering/SKILL.md",
+        ".ai/skills/kiro-steering-custom/SKILL.md",
+        ".ai/skills/kiro-validate-design/SKILL.md",
+        ".ai/skills/kiro-validate-gap/SKILL.md"
+      ]
+    },
+    {
+      "id": "mess-prompts",
+      "status": "included",
+      "reason": "Both writing prompts (development self-review, functional-test authoring) are generated with source hashes and model-triggerable client entries; the text follows the prompts supplied by the user with one output rule added at the request of the user, approves nothing and replaces no gate.",
+      "assets": [
+        ".ai/prompts/dev-mess/SKILL.md",
+        ".ai/prompts/func-test-mess/SKILL.md"
+      ]
+    },
+    {
+      "id": "git-tasks",
+      "status": "included",
+      "reason": "Generic capability included; inspect documented limitations.",
+      "assets": [
+        ".ai/rules/git-tasks.md"
+      ]
+    },
+    {
+      "id": "directory-plan",
+      "status": "included",
+      "reason": "Generic capability included; inspect documented limitations.",
+      "assets": [
+        ".ai/structure-plan.md"
+      ]
+    },
+    {
+      "id": "asset-checker",
+      "status": "included",
+      "reason": "Generic capability included; inspect documented limitations.",
+      "assets": [
+        ".ai/tools/check.mjs"
+      ]
+    },
+    {
+      "id": "candidate-scanner",
+      "status": "included",
+      "reason": "Generic capability included; inspect documented limitations.",
+      "assets": [
+        ".ai/tools/scan.mjs"
+      ]
+    },
+    {
+      "id": "test-verifier",
+      "status": "included",
+      "reason": "Runner included; executable suite adaptation pending.",
+      "assets": [
+        ".ai/tools/verify.mjs"
+      ]
+    },
+    {
+      "id": "entrypoint-sync",
+      "status": "included",
+      "reason": "Generic capability included; inspect documented limitations.",
+      "assets": [
+        ".ai/tools/sync.mjs"
+      ]
+    },
+    {
+      "id": "local-hooks",
+      "status": "included",
+      "reason": "Hook files and installer included; dormant until explicitly installed.",
+      "assets": [
+        ".ai/hooks/pre-commit",
+        ".ai/hooks/pre-push",
+        ".ai/hooks/commit-msg",
+        ".ai/tools/gate.mjs",
+        ".ai/tools/review.mjs",
+        ".ai/tools/history.mjs",
+        ".ai/tools/migrations.mjs"
+      ]
+    },
+    {
+      "id": "java-standard",
+      "status": "included",
+      "reason": "General Java/Spring rules; no business-specific model inherited.",
+      "assets": [
+        ".ai/rules/java/archunit-checkstyle.md",
+        ".ai/rules/java/interfaces-errors.md",
+        ".ai/rules/java/language-structure.md",
+        ".ai/rules/java/logging.md",
+        ".ai/rules/java/persistence.md",
+        ".ai/rules/java/README.md",
+        ".ai/rules/java/spring-cloud.md",
+        ".ai/rules/java/transactions.md",
+        ".ai/rules/java/verification.md"
+      ]
+    },
+    {
+      "id": "project-rules",
+      "status": "included",
+      "reason": "Project-specific rule slot, router and validation included; content requires project evidence or an approved decision.",
+      "assets": [
+        ".ai/rules/project/README.md"
+      ]
+    },
+    {
+      "id": "project-checks",
+      "status": "included",
+      "reason": "Project check contract, runner and default stack checks included.",
+      "assets": [
+        ".ai/checks/README.md",
+        ".ai/checks/no-db-triggers-procedures.mjs",
+        ".ai/checks/java-conventions.mjs"
+      ]
+    },
+    {
+      "id": "intake-checklist",
+      "status": "included",
+      "reason": "Twelve-domain intake checklist generated; answers, evidence and status still require project discovery.",
+      "assets": [
+        ".ai/intake.md"
+      ]
+    },
+    {
+      "id": "decision-log",
+      "status": "included",
+      "reason": "Decision log with a verifiable entry format included; every entry still needs a real human owner and date.",
+      "assets": [
+        ".ai/decisions.md"
+      ]
+    },
+    {
+      "id": "alternative-workflows",
+      "status": "not-applicable",
+      "reason": "Only the user-validated Kiro development flow is accepted.",
+      "assets": []
+    },
+    {
+      "id": "commit-message-gate",
+      "status": "included",
+      "reason": "Hook and policy reader are generated. Nothing is enforced until the team confirms its convention in .ai/gates/config.json.",
+      "assets": [
+        ".ai/hooks/commit-msg",
+        ".ai/gates/config.json",
+        ".ai/tools/history.mjs"
+      ]
+    },
+    {
+      "id": "migration-gate",
+      "status": "included",
+      "reason": "Versioned migrations are compared between Git trees at commit, push, CI and receipt time; paths and naming follow the project policy.",
+      "assets": [
+        ".ai/tools/migrations.mjs"
+      ]
+    },
+    {
+      "id": "field-registry",
+      "status": "included",
+      "reason": "Shared field registry and DDL/enum consistency reviewer generated; confirm concepts in .ai/field-registry.json to enforce across migrations and reviews.",
+      "assets": [
+        ".ai/field-registry.json",
+        ".ai/tools/field-review.mjs"
+      ]
+    },
+    {
+      "id": "contract-review",
+      "status": "included",
+      "reason": "Cross-service OpenFeign/Controller contract inventory and reviewer generated; confirm contracts in .ai/contract-review.json to verify consumer/provider alignment.",
+      "assets": [
+        ".ai/contract-review.json",
+        ".ai/tools/contract-review.mjs"
+      ]
+    },
+    {
+      "id": "ci-templates",
+      "status": "included",
+      "reason": "Inactive GitLab and GitHub templates are generated under .ai/ci. Adopt one with ai.mjs ci --write and require the check on the host.",
+      "assets": [
+        ".ai/ci/gitlab.yml",
+        ".ai/ci/github.yml",
+        ".ai/tools/ci.mjs"
+      ]
+    },
+    {
+      "id": "delivery-receipt",
+      "status": "included",
+      "reason": "ship runs every gate plus verification and writes a receipt bound to the commit. It is local evidence, not a trust boundary.",
+      "assets": [
+        ".ai/tools/ship.mjs"
+      ]
+    },
+    {
+      "id": "multi-repo",
+      "status": "not-applicable",
+      "reason": "This project declares a single repository; declare workspace.repos to enable the multi-repository layout.",
+      "assets": []
+    },
+    {
+      "id": "ci-enforcement",
+      "status": "pending",
+      "reason": "Templates for a server-side gate are generated under .ai/ci. The pipeline job, the runner and the host-side required check are a project decision; nothing runs on a server until they are adopted.",
+      "assets": []
+    },
+    {
+      "id": "client-discovery",
+      "status": "pending",
+      "reason": "Templates for a server-side gate are generated under .ai/ci. The pipeline job, the runner and the host-side required check are a project decision; nothing runs on a server until they are adopted.",
+      "assets": []
+    }
+  ],
+  "skills": [
+    {
+      "name": "kiro-spec-design",
+      "source": ".ai/skills/kiro-spec-design/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "kiro-spec-impl",
+      "source": ".ai/skills/kiro-spec-impl/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "kiro-spec-init",
+      "source": ".ai/skills/kiro-spec-init/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "kiro-spec-requirements",
+      "source": ".ai/skills/kiro-spec-requirements/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "kiro-spec-status",
+      "source": ".ai/skills/kiro-spec-status/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "kiro-spec-tasks",
+      "source": ".ai/skills/kiro-spec-tasks/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "kiro-steering",
+      "source": ".ai/skills/kiro-steering/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "kiro-steering-custom",
+      "source": ".ai/skills/kiro-steering-custom/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "kiro-validate-design",
+      "source": ".ai/skills/kiro-validate-design/SKILL.md",
+      "invocation": "explicit"
+    },
+    {
+      "name": "kiro-validate-gap",
+      "source": ".ai/skills/kiro-validate-gap/SKILL.md",
+      "invocation": "explicit"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "dev-mess",
+      "source": ".ai/prompts/dev-mess/SKILL.md",
+      "invocation": "model-triggered"
+    },
+    {
+      "name": "func-test-mess",
+      "source": ".ai/prompts/func-test-mess/SKILL.md",
+      "invocation": "model-triggered"
+    }
+  ]
+}

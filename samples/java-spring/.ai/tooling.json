@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "tools": [
+    {
+      "id": "node",
+      "layer": "build",
+      "probe": [
+        "node",
+        "--version"
+      ],
+      "install": "https://nodejs.org/",
+      "neededFor": "running the .ai tools themselves",
+      "required": true
+    },
+    {
+      "id": "maven",
+      "layer": "build",
+      "probe": [
+        "mvn",
+        "-v"
+      ],
+      "install": "https://maven.apache.org/install.html",
+      "neededFor": "building and running the Java suites",
+      "required": true
+    },
+    {
+      "id": "pict",
+      "layer": "combination",
+      "probe": [
+        "pict"
+      ],
+      "okExit": [
+        0,
+        3
+      ],
+      "install": "pip install pypict   or   https://github.com/microsoft/pict/releases",
+      "neededFor": "pairwise reduction; without it a reduced matrix cannot be called pairwise",
+      "note": "PICT has no version flag: it prints usage and exits 3 when given no model file.",
+      "required": false
+    },
+    {
+      "id": "playwright",
+      "layer": "ui",
+      "probe": [
+        "playwright",
+        "--version"
+      ],
+      "install": "npm install -D @playwright/test && npx playwright install --with-deps chromium",
+      "neededFor": "browser evidence; an HTTP call against the same endpoint is not a UI test",
+      "required": false
+    },
+    {
+      "id": "pandoc",
+      "layer": "requirement",
+      "probe": [
+        "pandoc",
+        "--version"
+      ],
+      "install": "https://pandoc.org/installing.html",
+      "neededFor": "reading requirement documents delivered as docx or pdf",
+      "required": false
+    },
+    {
+      "id": "python",
+      "layer": "requirement",
+      "probe": [
+        "python",
+        "--version"
+      ],
+      "install": "https://www.python.org/downloads/",
+      "neededFor": "reading .docx requirements through python-docx",
+      "required": false
+    }
+  ]
+}

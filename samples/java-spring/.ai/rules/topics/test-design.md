@@ -1,0 +1,15 @@
+# TEST-DESIGN — Designing cases before writing them
+
+Trigger: planning tests for new or changed behavior, adding regression coverage, or claiming that a risk is already covered.
+
+Requirements: derive cases from the observable contract, not from the implementation structure. Partition inputs by equivalence class and include the boundaries; weight failure and invalid paths the same as the success path, because a branch whose error case was never exercised is untested. State every case as one input, one action and one specific expected outcome. Allocate by layer: pure logic in unit tests with external dependencies replaced, real persistence and messaging boundaries in integration tests, and end-to-end only for journeys whose value is the journey itself. Cases must be independently runnable, in any order, with no shared mutable state.
+
+Sources: derive cases from the original requirement where one exists, from the spec where the requirement is incomplete, and from implementation only when neither exists — declaring that state instead of presenting observed behavior as intent. Requirement, spec and code are three different authorities: cases derived from the spec alone test the agreement rather than the business need, and cannot detect a requirement the spec dropped. When they disagree the disagreement is a finding with an owner, not a choice made silently.
+
+Assertions: assert the specific value, state or error code — never mere truthiness, non-nullness or the absence of an exception. Assert the contract that callers depend on, never private call order or internal collaborators, because a test bound to structure fails on every safe refactor and passes on every real regression. Keep one behavior per case; a case asserting five things reports one failure for five different causes and cannot say which broke.
+
+Fixtures: never use production data, live third-party services or a shared fixture that couples cases. Never make a case pass by relaxing an assertion, widening a coverage exclusion, raising a timeout without a diagnosed cause, or tolerating a startup failure. A skipped case is not a passing case, and a deleted assertion is a deleted case.
+
+Combinatorics: when independent parameters multiply beyond a readable matrix, reduce with pairwise combination and record the model, its constraints and what was dropped beside the generated cases. Selecting a few combinations by intuition and calling it coverage hides the combinations nobody checked.
+
+Evidence: cite the rule or contract each case derives from as path:line. For every claimed existing coverage, cite the test file and line that asserts it — a test method name states nothing about what it asserts, and a class that merely exists states nothing either. Prototype and mockup evidence is cited as a bare path because an image has no line, and a UI case must never rest on a layout nobody supplied. Separate covered, not covered and not verifiable by inspection, and name the layers that were not exercised instead of implying full coverage.

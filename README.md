@@ -43,7 +43,7 @@ node bin/ai-dev-guardrails.mjs init --config project.example.json --target D:/wo
 
 `--config` 可以是本地路径，也可以使用仓库内的示例名：`project.example.json`、`existing.example.json`、`cloud.example.json`、`workspace.example.json`。`--write` 前先查看预览。本项目以 GitHub 源码和 Release 分发，不发布到 npm。
 
-完整的首次使用流程、生成物说明和检查边界见 [快速开始文档](docs/getting-started.zh-CN.md)。
+完整的首次使用流程、生成物说明和检查边界见 [快速开始文档](docs/getting-started.zh-CN.md)。也可以直接查看 [示例项目](samples/java-spring/README.md) 和 [这个工具防止什么](docs/what-this-prevents.zh-CN.md)。
 
 ## 两类配置
 

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "mode": "new",
+  "name": "Example Guardrails Sample",
+  "language": "English",
+  "projectType": "spring-boot",
+  "basePackage": "com.example.sample",
+  "features": [
+    "greeting"
+  ],
+  "clients": [
+    "agents"
+  ],
+  "workflow": "kiro",
+  "git": {
+    "required": true,
+    "initialize": false
+  },
+  "taskManagement": {
+    "provider": "git",
+    "decision": "Sample state is tracked in Git; no Jira setup"
+  },
+  "repositoryMode": "single",
+  "commands": [],
+  "sources": [],
+  "decisions": [],
+  "capabilities": [],
+  "implementationLanguage": "java",
+  "java": {
+    "javaVersion": "21",
+    "springBootVersion": "3.4.1",
+    "springCloudVersion": "2024.0.0",
+    "buildTool": "maven",
+    "mavenVersion": "3.9.6",
+    "database": "postgresql",
+    "databaseVersion": "16",
+    "persistence": "mybatis",
+    "mybatisStarterVersion": "3.0.4"
+  },
+  "services": [],
+  "modules": [
+    {
+      "path": ".",
+      "role": "Spring Boot monolith; organize business modules by feature"
+    }
+  ],
+  "profiles": [
+    "backend"
+  ],
+  "stack": [
+    "Java 21; Spring Boot 3.4.1; Maven 3.9.6",
+    "Database suggestion: postgresql 16; persistence suggestion: mybatis"
+  ]
+}

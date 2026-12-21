@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "note": "Local gate policy. commitMessage.status is pending (not enforced, reported as a readiness gap), confirmed or disabled.",
+  "commitMessage": {
+    "status": "pending",
+    "reason": "Confirm the team convention during intake, then set status to confirmed to enforce it or disabled to drop it.",
+    "types": [
+      "build",
+      "chore",
+      "ci",
+      "docs",
+      "feat",
+      "fix",
+      "perf",
+      "refactor",
+      "revert",
+      "style",
+      "test"
+    ],
+    "subjectMaxLength": 72,
+    "ticket": null,
+    "ignore": []
+  },
+  "migrations": {
+    "paths": [
+      "src/main/resources/db/migration"
+    ],
+    "versioned": "^V(\\d+(?:[._]\\d+)*)__",
+    "allowUnversioned": "^(?:R__.*|README.*|\\.gitkeep)$",
+    "outOfOrder": false
+  },
+  "push": {
+    "budgetMs": 300000,
+    "requireSuites": true
+  }
+}

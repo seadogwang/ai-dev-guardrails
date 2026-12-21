@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "projectMode": "new",
+  "projectType": "spring-boot",
+  "backend": {
+    "language": "java",
+    "baseline": {
+      "javaVersion": "21",
+      "springBootVersion": "3.4.1",
+      "springCloudVersion": "2024.0.0",
+      "buildTool": "maven",
+      "mavenVersion": "3.9.6",
+      "database": "postgresql",
+      "databaseVersion": "16",
+      "persistence": "mybatis",
+      "mybatisStarterVersion": "3.0.4"
+    }
+  },
+  "workflow": {
+    "provider": "kiro",
+    "exclusive": true,
+    "specRoot": ".kiro/specs"
+  },
+  "versionControl": {
+    "provider": "git",
+    "required": true
+  },
+  "taskManagement": {
+    "provider": "git",
+    "decision": "Sample state is tracked in Git; no Jira setup"
+  }
+}

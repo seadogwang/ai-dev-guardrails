@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "id": "purpose",
+      "status": "pending",
+      "summary": "Project-specific discovery/adaptation has not been recorded.",
+      "evidence": [],
+      "rules": [],
+      "noConstraint": false,
+      "reason": "Review repository evidence and existing user decisions; record confirmed or justified not-applicable status, then link the project rules this domain produced."
+    },
+    {
+      "id": "architecture",
+      "status": "pending",
+      "summary": "Project-specific discovery/adaptation has not been recorded.",
+      "evidence": [],
+      "rules": [],
+      "noConstraint": false,
+      "reason": "Review repository evidence and existing user decisions; record confirmed or justified not-applicable status, then link the project rules this domain produced."
+    },
+    {
+      "id": "repository",
+      "status": "pending",
+      "summary": "Project-specific discovery/adaptation has not been recorded.",
+      "evidence": [],
+      "rules": [],
+      "noConstraint": false,
+      "reason": "Review repository evidence and existing user decisions; record confirmed or justified not-applicable status, then link the project rules this domain produced."
+    },
+    {
+      "id": "identity",
+      "status": "pending",
+      "summary": "Project-specific discovery/adaptation has not been recorded.",
+      "evidence": [],
+      "rules": [],
+      "noConstraint": false,
+      "reason": "Review repository evidence and existing user decisions; record confirmed or justified not-applicable status, then link the project rules this domain produced."
+    },
+    {
+      "id": "data",
+      "status": "pending",
+      "summary": "Project-specific discovery/adaptation has not been recorded.",
+      "evidence": [],
+      "rules": [],
+      "noConstraint": false,
+      "reason": "Review repository evidence and existing user decisions; record confirmed or justified not-applicable status, then link the project rules this domain produced."
+    },
+    {
+      "id": "contracts",
+      "status": "pending",
+      "summary": "Project-specific discovery/adaptation has not been recorded.",
+      "evidence": [],
+      "rules": [],
+      "noConstraint": false,
+      "reason": "Review repository evidence and existing user decisions; record confirmed or justified not-applicable status, then link the project rules this domain produced."
+    },
+    {
+      "id": "reliability",
+      "status": "pending",
+      "summary": "Project-specific discovery/adaptation has not been recorded.",
+      "evidence": [],
+      "rules": [],
+      "noConstraint": false,
+      "reason": "Review repository evidence and existing user decisions; record confirmed or justified not-applicable status, then link the project rules this domain produced."
+    },
+    {
+      "id": "security",
+      "status": "pending",
+      "summary": "Project-specific discovery/adaptation has not been recorded.",
+      "evidence": [],
+      "rules": [],
+      "noConstraint": false,
+      "reason": "Review repository evidence and existing user decisions; record confirmed or justified not-applicable status, then link the project rules this domain produced."
+    },
+    {
+      "id": "frontend",
+      "status": "pending",
+      "summary": "Project-specific discovery/adaptation has not been recorded.",
+      "evidence": [],
+      "rules": [],
+      "noConstraint": false,
+      "reason": "Review repository evidence and existing user decisions; record confirmed or justified not-applicable status, then link the project rules this domain produced."
+    },
+    {
+      "id": "validation",
+      "status": "pending",
+      "summary": "Project-specific discovery/adaptation has not been recorded.",
+      "evidence": [],
+      "rules": [],
+      "noConstraint": false,
+      "reason": "Review repository evidence and existing user decisions; record confirmed or justified not-applicable status, then link the project rules this domain produced."
+    },
+    {
+      "id": "operations",
+      "status": "pending",
+      "summary": "Project-specific discovery/adaptation has not been recorded.",
+      "evidence": [],
+      "rules": [],
+      "noConstraint": false,
+      "reason": "Review repository evidence and existing user decisions; record confirmed or justified not-applicable status, then link the project rules this domain produced."
+    },
+    {
+      "id": "governance",
+      "status": "pending",
+      "summary": "Project-specific discovery/adaptation has not been recorded.",
+      "evidence": [],
+      "rules": [],
+      "noConstraint": false,
+      "reason": "Review repository evidence and existing user decisions; record confirmed or justified not-applicable status, then link the project rules this domain produced."
+    }
+  ]
+}

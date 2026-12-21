@@ -1,0 +1,5 @@
+#!/bin/sh
+# Works for the workspace root and for every child repository: the repository is detected at run time.
+repo=$(git rev-parse --show-toplevel) || exit 1
+ws=$(cd "$(dirname "$0")/../.." && pwd) || exit 1
+exec node "$ws/.ai/tools/ai.mjs" gate pre-commit --quiet --repo "$repo"

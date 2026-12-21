@@ -107,6 +107,8 @@ For an existing repository, use `existing.example.json` and review the preview b
 
 ## Next steps
 
+- [Sample project](../samples/java-spring/README.md) — a small Spring Boot app with generated guardrails.
+- [What this prevents](what-this-prevents.md) — six failure modes and the checks that surface them.
 - [README](../README.md) — Chinese reference for the toolchain and generated project.
 - [English README](../README.en.md) — feature overview and repository layout.
 - [Roadmap](../ROADMAP.md) — release scope and later milestones.

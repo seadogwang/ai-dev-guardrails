@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "status": "pending",
+  "reason": "Inventory all actual publishers and subscribers and configure the Broker verification suite.",
+  "suite": null,
+  "markers": [],
+  "edges": []
+}

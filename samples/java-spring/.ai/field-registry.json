@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "status": "pending",
+  "reason": "Inventory shared business concepts, authoritative columns, logical references, enum-to-SQL constraints and verification suite.",
+  "suite": null,
+  "ignoredColumns": [],
+  "concepts": []
+}

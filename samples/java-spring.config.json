@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 2,
+  "mode": "new",
+  "name": "Example Guardrails Sample",
+  "language": "English",
+  "projectType": "spring-boot",
+  "basePackage": "com.example.sample",
+  "features": ["greeting"],
+  "clients": ["agents"],
+  "workflow": "kiro",
+  "git": { "required": true, "initialize": false },
+  "taskManagement": { "provider": "git", "decision": "Sample state is tracked in Git; no Jira setup" }
+}

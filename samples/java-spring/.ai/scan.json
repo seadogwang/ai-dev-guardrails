@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "excludePrefixes": [
+    ".ai/tools/"
+  ],
+  "excludeDirectories": [
+    "node_modules",
+    "vendor",
+    "dist",
+    "target",
+    ".git"
+  ],
+  "maxBytes": 1048576,
+  "codeContractPrefixes": []
+}
