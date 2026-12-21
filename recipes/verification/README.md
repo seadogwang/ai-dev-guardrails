@@ -39,13 +39,15 @@ Pin the Maven plugin version in the project (the property below is an example pl
   <artifactId>maven-pmd-plugin</artifactId>
   <version>${pmd.plugin.version}</version>
   <configuration>
-    <cpdEncoding>UTF-8</cpdEncoding>
     <minimumTokens>50</minimumTokens>
+    <failOnViolation>false</failOnViolation>
   </configuration>
 </plugin>
 ```
 
-Then run the CPD goal in CI. Start with a report on the default branch; only make it blocking after the existing baseline is reviewed and the threshold is agreed.
+CPD uses the project's configured source encoding. If a project needs an explicit override, set the plugin's read-only encoding property with `-Dencoding=UTF-8` rather than adding an encoding element to this configuration.
+
+Then run the CPD goal in CI. With `failOnViolation` set to `false`, `cpd-check` reports the baseline without failing the build while duplicates remain. Switch it to `true` only after the existing baseline is reviewed and the token threshold is agreed.
 
 ```sh
 mvn -B -ntp pmd:cpd-check

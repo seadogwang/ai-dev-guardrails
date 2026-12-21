@@ -39,13 +39,15 @@ JSON、退出码和 `verify` 契约见[脚本与 CI](../../docs/automation.zh-CN
   <artifactId>maven-pmd-plugin</artifactId>
   <version>${pmd.plugin.version}</version>
   <configuration>
-    <cpdEncoding>UTF-8</cpdEncoding>
     <minimumTokens>50</minimumTokens>
+    <failOnViolation>false</failOnViolation>
   </configuration>
 </plugin>
 ```
 
-然后在 CI 中运行 CPD goal。先让默认分支只报告；等现有基线审阅并确认阈值后，再考虑阻断。
+CPD 使用项目配置的源码编码。如果项目需要显式覆盖，请通过 `-Dencoding=UTF-8` 设置插件的只读编码属性，不要在这个 configuration 中添加 encoding 元素。
+
+然后在 CI 中运行 CPD goal。`failOnViolation` 设为 `false` 时，`cpd-check` 会报告基线而不会因仍有重复块让构建失败。等现有基线审阅并确认 token 阈值后，再改为 `true`。
 
 ```sh
 mvn -B -ntp pmd:cpd-check
