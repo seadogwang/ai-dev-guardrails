@@ -95,6 +95,8 @@ Treat surviving mutants as review questions. The tool has no idea which business
 
 Use Pact for runtime consumer/provider expectations. Keep one contract test per important interaction; message contracts can describe the message, but the broker's delivery semantics are tested separately.
 
+A minimal JUnit 5 message-contract setup uses the test dependencies `au.com.dius.pact.consumer:junit5` and `au.com.dius.pact.provider:junit5` (pin one version, for example 4.7.7). Consumer tests use `PactConsumerTestExt` with `ProviderType.ASYNCH` and write pacts to `target/pacts`; provider verification runs afterwards with `MessageTestTarget` and `@PactFolder("target/pacts")`, or against a broker. The provider handler must build the message with the real producer serializer/builder and use the same ISO-8601 time settings as production; hand-written JSON or a different timestamp format can make the contract verify the wrong thing.
+
 Pact JVM tests usually run under Maven/Surefire and therefore produce JUnit reports. After the tests are stable, register a suite in `.ai/verification.json` with the real command, report directory, reviewed `expectedCases` and `discoveryEvidence`. The report must be fresh and the expected cases must be reviewed; do not copy case IDs blindly from a previous run. `verify --run --inventory` can help record an observed baseline only after a real run.
 
 Pact Broker or a shared pact repository may add infrastructure and access control. Start with one message link, run the provider verification against an isolated test environment, and keep transport-level tests for retries, ack, dead-lettering and idempotency.

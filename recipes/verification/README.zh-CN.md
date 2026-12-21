@@ -95,6 +95,8 @@ mvn -B -ntp test-compile org.pitest:pitest-maven:mutationCoverage
 
 Pact 用于验证运行时消费者/提供者之间的期望。先为最关键的交互保留一条契约测试；消息契约可以描述消息结构，但 broker 的投递语义要单独验证。
 
+最小 JUnit 5 消息契约配置使用测试依赖 `au.com.dius.pact.consumer:junit5` 和 `au.com.dius.pact.provider:junit5`（固定一个版本，例如 4.7.7）。消费者测试使用 `PactConsumerTestExt` 与 `ProviderType.ASYNCH`，把 pact 写到 `target/pacts`；随后用 `MessageTestTarget` 和 `@PactFolder("target/pacts")`（或 broker）运行提供者验证。提供者 handler 必须用真实的生产序列化器/构造器生成消息，并与生产使用相同的 ISO-8601 时间配置；手写 JSON 或不同的时间格式会让契约验证到错误的对象。
+
 Pact JVM 测试通常由 Maven/Surefire 运行，因此会产生 JUnit 报告。测试稳定后，在 `.ai/verification.json` 登记套件：真实命令、报告目录、审阅过的 `expectedCases` 与 `discoveryEvidence`。报告必须新鲜，预期用例必须人工审阅；不要从上一次运行盲目复制用例 ID。`verify --run --inventory` 只能在真实运行之后帮助记录观测基线。
 
 Pact Broker 或共享 pact 仓库会带来基础设施和访问控制。先只接一条消息链路，在隔离测试环境运行提供者验证，并保留重试、ack、死信和幂等等传输层集成测试。
