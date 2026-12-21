@@ -48,6 +48,8 @@ node bin/ai-dev-guardrails.mjs init --config project.example.json --target D:/wo
 
 `--config` accepts a local path or a repository example name: `project.example.json`, `existing.example.json`, `cloud.example.json`, `workspace.example.json`. The target directory must already exist. Previews do not write files; `--write` generates the standards and directories. This project is distributed through GitHub source and release downloads, not npm.
 
+For a complete first-run walkthrough, generated artifacts and check boundaries, see [Getting started](docs/getting-started.md).
+
 For an existing repository, use `existing.example.json`; for a Spring Cloud workspace, use `cloud.example.json`. The target of `existing.example.json` is the existing project itself. Review the preview before using `--write` on a repository that has its own files; the generator preserves unmanaged files and reports skipped files.
 
 After generation, the project contains its own checker and documentation:
@@ -79,6 +81,7 @@ See [ROADMAP.md](ROADMAP.md) for the full v1 scope, release gates and later mile
 | `runtime/` | Checks, gates, verification, migration and review tools |
 | `templates/` | Reusable standards, topics, workflows and report templates |
 | `references/` | Intake, delivery and technology-baseline guidance |
+| `docs/` | Task-oriented getting-started and adoption guides |
 | `assets/` | Kiro skills and writing prompts with their source manifests |
 | `*.test.mjs` | The toolkit's regression suite |
 | `VALIDATION.md` | Historical validation records |
@@ -86,6 +89,8 @@ See [ROADMAP.md](ROADMAP.md) for the full v1 scope, release gates and later mile
 
 ## Documentation
 
+- [Getting started](docs/getting-started.md) — first run, generated artifacts, checks and boundaries.
+- [快速开始（中文）](docs/getting-started.zh-CN.md) — 中文首次使用指南。
 - [简体中文 README](README.md) — the detailed reference for the current toolchain and generated project.
 - [Roadmap](ROADMAP.md) — what v1 includes, excludes and plans next.
 - [Contributing](CONTRIBUTING.md)
