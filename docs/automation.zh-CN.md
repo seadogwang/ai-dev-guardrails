@@ -78,3 +78,5 @@ node .ai/tools/ai.mjs check
 ```
 
 提交生成文件前，仍要查看预览或 diff 以及自检/未决输出。JSON 输出不能替代对生成规则、配置和证据的评审。
+
+输出不是 JUnit 的可选外部检查，以及 PMD CPD、PIT、Pact、Schemathesis 的建议接入顺序，见[第三方验证 recipe](../recipes/verification/README.zh-CN.md)。

@@ -83,6 +83,7 @@ See [ROADMAP.md](ROADMAP.md) for the full v1 scope, release gates and later mile
 | `references/` | Intake, delivery and technology-baseline guidance |
 | `docs/` | Task-oriented getting-started and adoption guides |
 | `clients/` | Copy-in Cursor and Copilot entry-point recipes |
+| `recipes/verification/` | Optional project-level third-party verification recipes and CI reference |
 | `samples/java-spring/` | Small runnable Spring Boot sample with generated guardrails |
 | `assets/` | Kiro skills and writing prompts with their source manifests |
 | `*.test.mjs` | The toolkit's regression suite |
@@ -96,6 +97,7 @@ See [ROADMAP.md](ROADMAP.md) for the full v1 scope, release gates and later mile
 - [Sample project](samples/java-spring/README.md) — a small Spring Boot app with generated guardrails.
 - [What this prevents](docs/what-this-prevents.md) — failure modes and the evidence that exposes them.
 - [Client recipes](clients/README.md) — verified entry-point recipes for Cursor and Copilot.
+- [Third-party verification recipes](recipes/verification/README.md) — optional PMD CPD, PIT, Pact and Schemathesis guidance for target Java projects.
 - [Scripts and CI](docs/automation.md) — JSON output, exit codes and CI examples.
 - [Installation and troubleshooting](docs/installation.md) — Windows, Linux and macOS setup and fixes.
 - [简体中文 README](README.md) — the detailed reference for the current toolchain and generated project.

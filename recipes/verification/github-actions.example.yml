@@ -1,0 +1,61 @@
+# Reference only. This workflow is not active in this repository.
+# Copy it into a target Java repository, pin tool/action versions and adapt
+# commands to the project's Maven wrapper, Java version and test setup.
+name: verification-recipes
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  java-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Unit and contract tests (project-configured)
+        run: mvn -B -ntp test
+
+      - name: Upload JUnit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-evidence
+          path: target/surefire-reports
+
+  optional-quality-tools:
+    # Enable after the project adds the PMD/PIT configuration and pins versions.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: PMD CPD (advisory)
+        run: mvn -B -ntp pmd:cpd-check
+
+      - name: PIT on selected core modules
+        run: mvn -B -ntp org.pitest:pitest-maven:mutationCoverage
+
+      - name: Upload quality evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-evidence
+          path: |
+            target/site
+            target/pit-reports

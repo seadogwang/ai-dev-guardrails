@@ -113,6 +113,7 @@ Hooks 和 CI 不会自动安装。启用前先阅读 `.ai/gates/README.md` 和 `
 - [示例项目](../samples/java-spring/README.md) — 带生成 guardrails 的小型 Spring Boot 应用；
 - [这个工具防止什么](what-this-prevents.zh-CN.md) — 六类失败模式和对应的检查；
 - [客户端 recipe](../clients/README.zh-CN.md) — Cursor 与 Copilot 的薄入口；
+- [第三方验证 recipe](../recipes/verification/README.zh-CN.md) — PMD CPD、PIT、Pact 与 Schemathesis 的可选接入建议；
 - [脚本与 CI](automation.zh-CN.md) — JSON 输出、退出码和 CI 示例；
 - [安装与排障](installation.zh-CN.md) — Windows、Linux、macOS 的安装与常见问题。
 - [README](../README.md) — 中文工具链与生成项目说明；

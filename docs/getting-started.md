@@ -113,6 +113,7 @@ For an existing repository, use `existing.example.json` and review the preview b
 - [Sample project](../samples/java-spring/README.md) — a small Spring Boot app with generated guardrails.
 - [What this prevents](what-this-prevents.md) — six failure modes and the checks that surface them.
 - [Client recipes](../clients/README.md) — thin Cursor and Copilot entry points.
+- [Third-party verification recipes](../recipes/verification/README.md) — optional PMD CPD, PIT, Pact and Schemathesis guidance for Java projects.
 - [Scripts and CI](automation.md) — JSON output, exit codes and CI examples.
 - [Installation and troubleshooting](installation.md) — Windows, Linux and macOS setup and fixes.
 - [README](../README.md) — Chinese reference for the toolchain and generated project.

@@ -78,3 +78,5 @@ node .ai/tools/ai.mjs check
 ```
 
 Commit generated files only after reviewing the preview or diff and the self-check/pending output. JSON output does not replace reviewing the generated rules, configuration and evidence.
+
+For optional external checks whose output is not JUnit, and for the recommended order of PMD CPD, PIT, Pact and Schemathesis adoption, see [third-party verification recipes](../recipes/verification/README.md).
